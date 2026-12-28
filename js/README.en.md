@@ -54,7 +54,7 @@ With ES modules: `import { translate } from 'xrechnung-klartext';`
 ## Report from the KoSIT validator
 
 - Pass the XML file `…-report.xml`, not the output on the screen. Long messages are cut off there, and codes are missing.
-- If the validator runs as a service (version 1.x with `-D`), the report is in the HTTP response. If the invoice has errors, the status is 406. `fetch` delivers the report anyway. `axios` needs `validateStatus: () => true`, otherwise it throws an exception instead of returning the report.
+- If the validator runs as a service (version 1.x with `-D`), the report is in the HTTP response. If the invoice has errors, the status is 406, or 422 if it is not valid XML. `fetch` delivers the report anyway. `axios` needs `validateStatus: () => true`, otherwise it throws an exception instead of returning the report.
 - If the structure of the invoice is wrong, version 1.x does not check the remaining rules at all. After fixing it, validate again.
 - The package can only name elements if Java writes German or English messages. Otherwise, start the validator with `java -Duser.language=en -jar …`.
 - The level in the result is the one that also decides the verdict of the validator. It reclassifies some rules, e.g. BR-CL-23 from error to warning.

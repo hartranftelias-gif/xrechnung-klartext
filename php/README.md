@@ -66,7 +66,7 @@ echo $messages[0]['missing'], "\n"; // The buyer reference is missing. For Germa
 ## Bericht vom KoSIT-Validator
 
 - Die XML-Datei `…-report.xml` übergeben, nicht die Ausgabe auf dem Bildschirm. Dort sind lange Meldungen abgeschnitten, und Codes fehlen.
-- Läuft der Validator als Dienst (Version 1.x mit `-D`), steht der Bericht in der HTTP-Antwort. Hat die Rechnung Fehler, ist der Status 406. `wp_remote_post()` und cURL liefern den Bericht trotzdem. Andere brauchen dafür eine Einstellung: Guzzle `'http_errors' => false`, Symfony `getContent(false)`, `file_get_contents()` im Stream-Kontext `'ignore_errors' => true`.
+- Läuft der Validator als Dienst (Version 1.x mit `-D`), steht der Bericht in der HTTP-Antwort. Hat die Rechnung Fehler, ist der Status 406, bei ungültigem XML 422. `wp_remote_post()` und cURL liefern den Bericht trotzdem. Andere brauchen dafür eine Einstellung: Guzzle `'http_errors' => false`, Symfony `getContent(false)`, `file_get_contents()` im Stream-Kontext `'ignore_errors' => true`.
 - Stimmt der Aufbau der Rechnung nicht, prüft Version 1.x die übrigen Regeln gar nicht. Nach dem Beheben neu prüfen.
 - Namen von Elementen kann das Paket nur nennen, wenn Java deutsche oder englische Meldungen schreibt. Sonst den Validator mit `java -Duser.language=en -jar …` starten.
 - Die Stufe im Ergebnis ist die, die auch über das Urteil des Validators entscheidet. Er stuft einige Regeln um, z. B. BR-CL-23 vom Fehler zur Warnung.
