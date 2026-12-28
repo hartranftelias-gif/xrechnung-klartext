@@ -19,7 +19,7 @@ Das Paket enthält Texte und Daten aus fremden Quellen. Für sie gelten die Lize
 | Codes, Stufen und Originaltexte der XRechnung-Regeln (`BR-DE-…`, `BR-DEX-…`, `BR-TMP-…`) | KoSIT, github.com/itplr-kosit/xrechnung-schematron, 2.6.0 | Apache-2.0 |
 | XML-Pfade der Felder (`cii`, `ubl`, `ublCreditNote`) | KoSIT, github.com/itplr-kosit/xrechnung-visualization, 03.12.2026 | Apache-2.0 |
 | Testrechnungen (nur im Ordner `testrechnungen/`, nicht im npm-Paket) | KoSIT, `test/instances` in xrechnung-schematron | Apache-2.0 |
-| Einzelne Meldungen in Testberichten (nur im Ordner `tests/`, nicht im npm-Paket) | KoSIT, github.com/itplr-kosit/validator, und Apache Xerces Java, Copyright The Apache Software Foundation, wie es im OpenJDK steckt | Apache-2.0 |
+| Einzelne Meldungen und Sätze in Testberichten (nur im Ordner `tests/`, nicht im npm-Paket) | KoSIT, github.com/itplr-kosit/validator und github.com/itplr-kosit/validator-configuration-xrechnung, sowie Apache Xerces Java, Copyright The Apache Software Foundation, wie es im OpenJDK steckt | Apache-2.0 |
 
 ## Peppol-Regeln
 
@@ -55,7 +55,7 @@ The package contains texts and data from other sources. The licences below apply
 | Codes, levels and original texts of the XRechnung rules (`BR-DE-…`, `BR-DEX-…`, `BR-TMP-…`) | KoSIT, github.com/itplr-kosit/xrechnung-schematron, 2.6.0 | Apache-2.0 |
 | XML paths of the fields (`cii`, `ubl`, `ublCreditNote`) | KoSIT, github.com/itplr-kosit/xrechnung-visualization, 3 December 2026 | Apache-2.0 |
 | Test invoices (only in the folder `testrechnungen/`, not in the npm package) | KoSIT, `test/instances` in xrechnung-schematron | Apache-2.0 |
-| Individual messages in test reports (only in the folder `tests/`, not in the npm package) | KoSIT, github.com/itplr-kosit/validator, and Apache Xerces Java, Copyright The Apache Software Foundation, as included in OpenJDK | Apache-2.0 |
+| Individual messages and sentences in test reports (only in the folder `tests/`, not in the npm package) | KoSIT, github.com/itplr-kosit/validator and github.com/itplr-kosit/validator-configuration-xrechnung, and Apache Xerces Java, Copyright The Apache Software Foundation, as included in OpenJDK | Apache-2.0 |
 
 ## Peppol rules
 
