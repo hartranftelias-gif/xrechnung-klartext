@@ -9,7 +9,8 @@ Gleiche Startzahl = gleiche Eingaben. Geprüft wird:
 - Abgeschnittene Berichte und solche mit einem Block aus Nullbytes gelten nie als vollständig.
 - Fehlt ein Stück aus der Mitte und damit eine Meldung, gilt der Bericht nicht als vollständig.
   Ausnahme: Der Rest ist noch gültiges XML. Dann ist die Lücke nicht zu erkennen.
-- Kein Inhalt des Berichts gelangt in die Ausgabe, außer geprüften Codes.
+- Kein Inhalt des Berichts gelangt in die Ausgabe, außer geprüften Codes und bei
+  Aufbaufehlern höchstens zehn Stellen aus einfachen Namen.
 """
 import json
 import os
@@ -26,6 +27,12 @@ XXE = ('<!DOCTYPE x [\n<!ENTITY a SYSTEM "file:///etc/passwd">\n<!ENTITY b "<svr
        '<!ENTITY % p PUBLIC "x" "http://127.0.0.1:1/x.dtd"> %p;\n<!-- ]> " \' -->\n<!ATTLIST x y CDATA "]>">\n<?x ]?>\n]>\n')
 HTML = ["<script>alert(document.cookie)</script>", "<img src=x onerror=alert(1)>", "\"><svg/onload=alert(1)>", "javascript:alert(1)",
         "<iframe src='//evil.example'></iframe>", "{{constructor.constructor('alert(1)')()}}", "'; DROP TABLE x; --", "<?php system('id'); ?>", "${7*7}", "%00", "\u202e\u0000"]
+
+
+# Der einzige Satz mit Inhalten aus dem Bericht
+NAME = "„(?:[A-Za-z_][A-Za-z0-9_.-]{0,99}:)?[A-Za-z_][A-Za-z0-9_.-]{0,99}“"
+STELLE = rf"{NAME}(?: \((?:Attribut {NAME}|dort erwartet: (?:(?:{NAME}, ){{0,4}}{NAME}(?:, …)? oder )?{NAME})\))?"
+BETROFFEN = re.compile(rf" Betroffen: {STELLE}(?:(?:, {STELLE}){{0,8}}|(?:, {STELLE}){{9}}(?: und weitere)?)\.$")
 
 
 def kosit(t):
@@ -53,8 +60,9 @@ def kodierung(r, t):
 
 
 def nur_ascii(t):
-    """UTF-16 wird nur über ASCII-Zeichen gelesen, siehe translate() in js/index.js."""
-    return t.encode("ascii", "ignore").decode()
+    """UTF-16 wird nur über ASCII-Zeichen gelesen, siehe translate() in js/index.js.
+    Andere Zeichen nicht streichen, sonst entstehen aus Namen mit Umlauten andere Namen."""
+    return re.sub(r"[^\x00-\x7f]", "\x7f", t)
 
 
 def kommentare(r, t):
@@ -179,6 +187,12 @@ def rauschen(r, t):
 KAPUTT = {f.__name__.replace("_", "-"): f for f in (abschneiden, mitte_entfernen, nullblock, bytes_kippen, zeichen_einstreuen, bloecke_mischen, html_einbauen, textsalat, rauschen)}
 
 
+def ohne_namen(ergebnis):
+    """Für loeschen-text: Bei Aufbaufehlern stehen die Namen und beim Validator 2.0 auch die Regel im Text."""
+    return {**ergebnis, "messages": [m if m["status"] != "schema" else m["code"] for i, m in enumerate(ergebnis["messages"])
+                                     if m["code"] not in [x["code"] for x in ergebnis["messages"][:i]]]}
+
+
 def uebersetzen(dateien):
     liste = "\n".join(dateien).encode()
     aus = []
@@ -220,7 +234,8 @@ def main():
     for art, q, d in auftraege:
         zahl[art] = zahl.get(art, 0) + 1
         e = ergebnis[d]
-        if art in GLEICH and e != ergebnis[q]:
+        gleich = ohne_namen(e) == ohne_namen(ergebnis[q]) if art == "loeschen-text" else e == ergebnis[q]
+        if art in GLEICH and not gleich:
             fehler.append((art, d))
         if art in ("abschneiden", "nullblock") and e["format"] == "svrl":
             fehler.append((art, d))
@@ -228,9 +243,13 @@ def main():
             codes = {m["code"]: m["level"] for m in e["messages"]}
             if any(codes.get(m["code"]) != m["level"] for m in ergebnis[q]["messages"]) and not gueltiges_xml(d):
                 fehler.append((art, d))
-        for m in e["messages"]:
+        for m in e["messages"] + ([e["reason"]] if e["reason"] else []):
+            schema = m["status"] == "schema"
             erlaubt = re.fullmatch(r"([A-Za-z][A-Za-z0-9._-]{0,99})?", m["code"])
-            fremd = [x for x in [m["missing"], *m["fix"], *([m["original"]] if m["original"] else [])] if json.dumps(x, ensure_ascii=False) not in texte]
+            if schema and not re.fullmatch(r"cvc-[A-Za-z0-9._-]{1,96}|schema-violation|not-wellformed|no-scenario-matched", m["original"]):
+                erlaubt = False
+            eigenes = [BETROFFEN.sub("", m["missing"]) if schema else m["missing"], *m["fix"], *([m["original"]] if m["original"] and not schema else [])]
+            fremd = [x for x in eigenes if json.dumps(x, ensure_ascii=False) not in texte]
             if not erlaubt or fremd:
                 fehler.append(("fremder Inhalt", d))
     print(f"Startzahl {saat}: {anzahl} neue Eingaben {dict(sorted(zahl.items()))}")

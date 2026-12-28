@@ -67,7 +67,7 @@ final class Translator
     // Nicht mit [Ee] beginnen: Ist pcre.jit aus, sucht PCRE sonst vor jedem Treffer den ganzen Rest nach der anderen Schreibweise ab.
     private const XML_NAME = '(?:[A-Za-z_][A-Za-z0-9_.-]{0,99}:)?[A-Za-z_][A-Za-z0-9_.-]{0,99}';
     private const ELEMENT = '/(?<=[Ee])lements? ([\'"])(?:\{"[^"]*+":)?(' . self::XML_NAME . ')\}?\1'
-        . '(?:(?:\. One of | is not complete\. One of | gefunden\. | ist nicht vollst[^ -~]++ndig\. )'
+        . '(?:(?:\. One of | is not complete\. One of | gefunden\. | ist nicht vollst[^ -~]*+ndig\. )'
         . '[\'"]\{([ -&(-z|~]{1,20000}+)\}[\'"] (?:is expected|wird erwartet))?/';
     private const EXPECTED = '/^(?:"[^"]*+":)?(' . self::XML_NAME . ')$/D';
     private const ATTRIBUTE = '/(?<=[Aa])ttribut(?:e|s)?,? ([\'"])(?:http:\/\/www\.w3\.org\/2001\/XMLSchema-instance,)?(' . self::XML_NAME . ')\1/';

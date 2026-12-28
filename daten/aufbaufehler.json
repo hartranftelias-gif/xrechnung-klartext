@@ -214,7 +214,7 @@
    "de": {
     "missing": "Das Prüfprogramm hat keine passenden Regeln für diese Datei gefunden und deshalb nichts geprüft. Es wählt die Regeln nach der Spezifikationskennung und der Art der Datei aus.",
     "fix": [
-     "Die Spezifikationskennung prüfen: Sie fehlt vielleicht, ist falsch oder veraltet. Für XRechnung 3.0 muss sie genau so lauten, ohne Leerzeichen davor oder dahinter: urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+     "Die Spezifikationskennung prüfen: Sie fehlt vielleicht, ist falsch oder veraltet. Für XRechnung 3.0 ohne Erweiterung muss sie genau so lauten, ohne Leerzeichen davor oder dahinter: urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
      "Stimmt die Kennung, die Datei selbst prüfen: Es muss eine Rechnung oder Gutschrift in CII oder UBL sein.",
      "Auch das Prüfprogramm kann der Grund sein: Seine Konfiguration ist vielleicht zu alt oder nicht für diese Art von Rechnung gemacht.",
      "Danach die Datei neu prüfen: Erst dann werden die Regeln geprüft, und es können weitere Fehler auftauchen."
@@ -223,7 +223,7 @@
    "en": {
     "missing": "The validation program found no matching rules for this file and therefore checked nothing. It selects the rules by the specification identifier and the type of file.",
     "fix": [
-     "Check the specification identifier: it may be missing, wrong or outdated. For XRechnung 3.0 it must read exactly like this, without spaces before or after it: urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+     "Check the specification identifier: it may be missing, wrong or outdated. For XRechnung 3.0 without extension it must read exactly like this, without spaces before or after it: urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
      "If the identifier is right, check the file itself: it must be an invoice or a credit note in CII or UBL.",
      "The validation program may also be the reason: its configuration may be too old or not made for this type of invoice.",
      "Then validate the file again: only then are the rules checked, and further errors may appear."

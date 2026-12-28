@@ -24,7 +24,10 @@ ANDERE = ["active-pattern", "fired-rule", "metadata", "text", "diagnostic-refere
 startzahl, anzahl, ziel = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 zufall = random.Random(startzahl)
 with open(os.path.join(PAKET, "daten", "fehlercodes.json"), encoding="utf-8") as f:
-    CODES = list(json.load(f)["codes"])
+    codes = json.load(f)["codes"]
+SCHEMA = [c for c, x in codes.items() if x["status"] == "schema"]
+CODES = [c for c in codes if c not in SCHEMA]
+CVC = [c for c in SCHEMA if c.startswith("cvc-")] + ["cvc-neu.7"]
 
 
 def oft(chance):
@@ -44,6 +47,17 @@ def falle():
     code = zufall.choice(CODES)
     return zufall.choice([f'<svrl:failed-assert id="{code}" flag="fatal"/>', f'<rep:message code="{code}"/>', f'id="{code}"', f"[{code}]",
                           "it's", '"', ">", "a > b", "</x>", "<x", "<?p?>", "<![CDATA["])
+
+
+def schema_text():
+    """Text einer Schema-Meldung wie von Java, mit Fallen in den Werten"""
+    a, b, c = (zufall.choice(["", "cbc:", "x-1:"]) + zufall.choice(["ID", "Größe", "_a.b-c", "A" * zufall.choice([1, 100, 101])]) for _ in range(3))
+    wert = zufall.choice(["x", "28.12.2026", "", f"element '{b}'", "a > b", "&amp;", "&lt;b&gt;", f"attribute '{c}'"])
+    return zufall.choice(["", " ", "\n  "]) + zufall.choice([
+        f"Attribute '{c}' must appear on element '{a}'.", f"Element '{a}' must have no element [children], and the value must be valid.",
+        f"Invalid content was found starting with element '{{\"urn:x\":{b}}}'. One of '{{\"urn:x\":{a}, \"urn:x\":{c}}}' is expected.",
+        f"Content des Elements '{a}' ist nicht vollständig. '{{{b}}}' wird erwartet.", f"'{wert}' is not a valid value for 'date'.",
+        f"The value '{wert}' of attribute '{c}' on element '{a}' is not valid with respect to its type, 'date'."])
 
 
 def attribut(name, wert):
@@ -70,13 +84,23 @@ def element(praefix, name, attribute, innen):
 
 
 def meldung(praefix, name, kennung, stufe, codes=CODES):
-    attribute = [(kennung, zufall.choice(codes)), (stufe, zufall.choice(STUFEN))]
+    schema = oft(0.2)  # Aufbaufehler, manche nennen die verletzte Regel erst im Text oder im Prüfschritt
+    code = zufall.choice(CVC + ["schema-violation", "not-wellformed", "generic-error"]) if schema else zufall.choice(codes)
+    regel = zufall.choice(CVC) + ": " if code == "schema-violation" and oft(0.7) else ""
+    if code.startswith("cvc-") and oft(0.1):
+        code += " "
+    attribute = [(kennung, code), (stufe, zufall.choice(STUFEN))]
     if oft(0.15):
         attribute.pop()  # ohne Stufe gilt die amtliche
     attribute += [(n, falle()) for n in zufall.sample(["test", "location", "role", "xml:lang", "my-id", "flags", "idref"], zufall.randint(0, 3))]
     zufall.shuffle(attribute)
     if oft(0.2):
         return element(praefix, name, attribute, None)
+    if name == "message" and oft(0.8):
+        attribute = [("id", zufall.choice(["val-xml.1", "val-xsd.2", "val-sch.1.3"])), *attribute]
+    if schema:
+        text = regel + schema_text()
+        return element(praefix, name, attribute, element(praefix, "message", [], text) + anderes(praefix) if name == "detection" else text)
     text = element(praefix, "text", [], mehrere(inhalt, 3)) if oft(0.8) else ""
     return element(praefix, name, attribute, mehrere(inhalt, 3) + text)
 
@@ -136,6 +160,8 @@ def cvr(praefix):
         return meldung(praefix, "detection", "code", "severity")
 
     def fremder_befund():
+        if oft(0.2):
+            return element(praefix, "detection", [("code", zufall.choice(["no-scenario-matched", "not-wellformed"])), ("severity", "error")], None)
         return element(praefix, "detection", [("severity", "info")] if oft(0.5) else [("code", "scenario-matched"), ("severity", "info")],
                        element(praefix, "message", [], mehrere(lambda: nachgemacht(3), 4)))
 

@@ -22,7 +22,7 @@ ZIEL = {
     "js": ("js/index.js", ["node", "--test", "--test-reporter=tap"], "js"),
     "php": ("php/src/Translator.php", ["php", "tests/run.php"], "php"),
 }
-ZEITTESTS = re.compile(r"^(riesiger SVRL-Bericht|riesige bösartige Eingaben)")
+ZEITTESTS = re.compile(r"^(riesiger SVRL-Bericht|riesige bösartige (Eingaben|Aufbaufehler))")
 GRENZE = 25  # Sekunden je Testlauf; eingebaute Endlosschleifen gelten danach als bemerkt
 SPEICHER = "ulimit -d 1500000"  # KiB je Prozess, sonst füllen Endlosschleifen den ganzen Speicher
 TAUSCH = [

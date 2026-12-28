@@ -59,7 +59,7 @@ const MESSAGE_IN_TEXT = /^(?: ?: ([^\r\n]*)|<\/td>[ \t\r\n]*<td[^>]*>[^<]*<\/td>
 // Namen in den deutschen und englischen Meldungen von Java. Der Bericht ist fremde Eingabe: Es zählen nur einfache Namen.
 const XML_NAME = '(?:[A-Za-z_][A-Za-z0-9_.-]{0,99}:)?[A-Za-z_][A-Za-z0-9_.-]{0,99}';
 const ELEMENT = new RegExp(`[Ee]lements? (['"])(?:\\{"[^"]*":)?(${XML_NAME})\\}?\\1`
-  + '(?:(?:\\. One of | is not complete\\. One of | gefunden\\. | ist nicht vollst[^ -~]+ndig\\. )'
+  + '(?:(?:\\. One of | is not complete\\. One of | gefunden\\. | ist nicht vollst[^ -~]*ndig\\. )'
   + '[\'"]\\{([ -&(-z|~]{1,20000})\\}[\'"] (?:is expected|wird erwartet))?', 'g');
 const EXPECTED = new RegExp(`^(?:"[^"]*":)?(${XML_NAME})$`);
 const ATTRIBUTE = new RegExp(`[Aa]ttribut(?:e|s)?,? (['"])(?:http://www\\.w3\\.org/2001/XMLSchema-instance,)?(${XML_NAME})\\1`, 'g');

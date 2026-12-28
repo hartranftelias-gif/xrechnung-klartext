@@ -8,6 +8,8 @@ XML-Schemas und zu Rechnungen, die nicht geprüft wurden), allgemein.json (allge
 Hinweise), nachweise.json (Codes, die durch Testrechnungen belegt sind).
 --pruefen schreibt nichts und meldet, ob die Dateien aktuell sind.
 In jeder Anleitung müssen der Hinweis „Testversion …“ und der Stand der Regeln stehen.
+Jede Erklärung zu einem Aufbaufehler muss in nachweise-aufbau.json für CII und UBL
+belegt oder als ungeprüft markiert sein.
 """
 import json
 import os
@@ -126,6 +128,10 @@ def main():
     print(f"{len(codes)} Codes {status}, {len(benutzt)} Felder, {len(ausgabe) // 1024} KiB")
     if "--pruefen" in sys.argv and veraltet:
         sys.exit(f"Nicht aktuell: {veraltet} – bitte bauen.py ausführen")
+    belege = lesen("nachweise-aufbau.json")
+    offen = [f"{code} {s}" for code in [*aufbau["codes"], "no-scenario-matched"] for s in ("CII", "UBL") if s not in belege.get(code, {})]
+    if offen:
+        sys.exit(f"Weder belegt noch als ungeprüft markiert, bitte aufbaufehler.py ausführen: {offen}")
     stand = [regeln["fassungen"][k].split()[0] for k in list(regeln["fassungen"])[:3]]
     for ordner in ("", "js/", "php/"):
         for name, hinweis in HINWEISE.items():
