@@ -2,7 +2,7 @@
 
 /*
  * Tests ohne PHPUnit, damit sie überall laufen: php tests/run.php
- * Die Testfälle in ../../tests/faelle.json gelten auch für das JavaScript-Paket.
+ * Die Testfälle in ../../tests/ gelten auch für das JavaScript-Paket.
  */
 
 declare(strict_types=1);

@@ -105,7 +105,7 @@ Die Codes BR-CO-05 bis -08 und BR-CO-27 können also in keinem Bericht stehen. I
 
 Ausprobiert mit Validator 1.6.3 und der Konfiguration vom 31.08.2026, außerdem mit der Vorschau 2.0.0-tp2 und der Konfiguration, die die KoSIT dafür umgestellt hat (Stand 19.08.2026).
 
-**BR-01 und BR-DE-21:** Der Validator wählt die Regeln nach der Kennung der Rechnung (BT-24) aus. Fehlt sie oder kennt er sie nicht, wendet er keine Regeln an, und das Paket meldet `svrl-incomplete`. Steht dort nur `urn:cen.eu:en16931:2017`, gelten nur die Regeln der EN 16931.
+**BR-01 und BR-DE-21:** Der Validator wählt die Regeln nach der Kennung der Rechnung (BT-24) aus. Fehlt sie oder kennt er sie nicht, wendet er keine Regeln an, und das Paket meldet `svrl-incomplete` mit dem Grund `no-scenario-matched`. Steht dort nur `urn:cen.eu:en16931:2017`, gelten nur die Regeln der EN 16931.
 
 **Regeln hinter der Schemaprüfung (nur Version 1.x):** Der Validator prüft zuerst das XML-Schema. Fehlt ein Element, das schon das Schema verlangt, meldet er nur den Schemafehler (`cvc-…`), und die Regel kommt nicht zum Zug:
 
@@ -113,6 +113,32 @@ Ausprobiert mit Validator 1.6.3 und der Konfiguration vom 31.08.2026, außerdem 
 - **Erscheinen dort nur, wenn das Element da, aber leer ist:** in CII BR-02 und BR-03, in UBL BR-02, BR-21 und BR-52.
 
 Version 2.0 prüft nach einem Schemafehler weiter und nennt diese Codes neben `schema-violation`. Wer die Regeln ohne den Validator ausführt, bekommt sie ebenfalls.
+
+## Aufbaufehler
+
+Bevor ein Prüfprogramm die Regeln anwendet, prüft es, ob die Datei gültiges XML ist und zum XML-Schema passt. Die Codes `cvc-…` dafür kommen nicht von der KoSIT, sondern aus Java. Jede Erklärung ist mit absichtlich kaputten Rechnungen belegt: Der KoSIT-Validator 1.6.3 mit der Konfiguration vom 31.08.2026 meldet dort diesen Code und bei der unveränderten Rechnung keinen Aufbaufehler. Version 1.5.0 und die Vorschau 2.0.0-tp2 kommen zum selben Ergebnis.
+
+| Code | Erklärung | CII | UBL |
+|---|---|---|---|
+| `cvc-complex-type.2.4.a` | Element unbekannt, falsch platziert oder doppelt, oder eines davor fehlt | belegt | belegt |
+| `cvc-complex-type.2.4.b` | vorgeschriebenes Element fehlt | belegt | belegt |
+| `cvc-complex-type.2.4.d` | Element zu viel | belegt | belegt |
+| `cvc-datatype-valid.1.2.1` | falsches Datum, falsche Zahl, falsches Ja oder Nein | belegt | belegt |
+| `cvc-complex-type.2.2` | Inhalt eines Elements ungültig | belegt | belegt |
+| `cvc-type.3.1.2`, `cvc-type.3.1.3` | dasselbe | belegt | belegt, nur in Signaturen möglich |
+| `cvc-enumeration-valid` | Wert nicht in der Liste | **ungeprüft**, das Schema enthält keine Werteliste | belegt, nur in Signaturen möglich |
+| `cvc-pattern-valid` | Wert passt nicht zum Muster | **ungeprüft**, das Schema enthält kein Muster | belegt |
+| `cvc-minLength-valid`, `cvc-maxLength-valid` | Wert zu kurz oder zu lang | belegt | **ungeprüft**, das Schema enthält keine Längengrenze |
+| `cvc-attribute.3` | Wert eines Attributs ungültig | belegt | belegt |
+| `cvc-complex-type.3.1` | Attribut hat nicht den vorgegebenen Wert | belegt | **ungeprüft**, das Schema gibt keinen Attributwert vor |
+| `cvc-complex-type.3.2.2`, `cvc-elt.3.1` | Attribut nicht erlaubt | belegt | belegt |
+| `cvc-type.3.1.1` | dasselbe | belegt | belegt, nur in Signaturen möglich |
+| `cvc-complex-type.4` | vorgeschriebenes Attribut fehlt | **ungeprüft**, das Schema schreibt keines vor | belegt |
+| alle übrigen `cvc-…` | allgemeiner Hinweis | belegt mit `cvc-complex-type.2.3` und `cvc-elt.4.2`, sonst **ungeprüft** | ebenso |
+| `generic-error` (1.x), `not-wellformed` (2.0) | kein gültiges XML | belegt | belegt |
+| ohne Code (1.x), `no-scenario-matched` (2.0) | keine passenden Regeln, z. B. falsche Kennung (BT-24) | belegt | belegt |
+
+„Ungeprüft“ heißt bei den Codes mit eigener Erklärung: Dieser Fehler kann in dieser Syntax nach dem amtlichen Schema gar nicht vorkommen. Auch das rechnet `werkzeuge/aufbaufehler.py` nach. Die Ergebnisse stehen in `daten/nachweise-aufbau.json`.
 
 ## Codes, die das Paket nicht kennt
 
@@ -141,4 +167,5 @@ Am 28.12.2026 in einer Kopie durchgespielt, mit CEN 1.3.16 statt 1.3.17.1. `<reg
 3. `python3 -I werkzeuge/bauen.py` bricht ab, wenn ein neuer Code noch keine Erklärung hat. Sie gehört in `daten/erklaerungen.json`, der Testfall dazu in `werkzeuge/testfaelle.py`.
 4. `python3 -I werkzeuge/testrechnungen.py <regeln>` prüft alle Testrechnungen neu. Es meldet jede Regel, die entfallen ist oder sich anders verhält. Bei der Probe waren das CII-SR-475 und die 40 Codes BR-AF, BR-AG, BR-IG und BR-IP, die die CEN umbenannt hat.
 5. `aussagen_pruefen.py`, `auswege_pruefen.py`, `amtliche_faelle.py`, `pfade_vergleichen.py` und `gutschriften.py`, jeweils mit `<regeln>` aufgerufen, melden Codes, Texte und Feldpfade, die nicht mehr stimmen.
-6. Diese Datei und den Stand der Regeln oben in den sechs Anleitungen anpassen (`README.md` und `README.en.md`, auch in `js/` und `php/`). `bauen.py` erinnert daran.
+6. `python3 -I werkzeuge/aufbaufehler.py <validator.jar> <scenarios.xml> <konfiguration>` prüft die Aufbaufehler mit dem KoSIT-Validator und seiner neuen Konfiguration.
+7. Diese Datei und den Stand der Regeln oben in den sechs Anleitungen anpassen (`README.md` und `README.en.md`, auch in `js/` und `php/`). `bauen.py` erinnert daran.

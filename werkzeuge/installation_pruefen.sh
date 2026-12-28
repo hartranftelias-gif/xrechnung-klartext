@@ -23,13 +23,15 @@ gleich() { # datei datei
 }
 
 (cd "$PAKET" && npm pack --silent --pack-destination "$TMP" >/dev/null)
+DATEI=$(ls "$TMP"/*.tgz)
 
 pruefen() { # anleitung name-des-berichts
 echo "== $1: JavaScript"
 mkdir -p "$TMP/$1/js" "$TMP/$1/php" "$TMP/$1/ohne" "$TMP/$1/wp/vendor/xrechnung-klartext"
 cd "$TMP/$1/js"
 npm init -y >/dev/null
-npm install --offline --silent --no-audit --no-fund "$TMP"/xrechnung-klartext-0.1.0.tgz
+npm install --offline --silent --no-audit --no-fund "$DATEI"
+grep -q "/$(basename "$DATEI") " "$PAKET/js/$1" || { echo "FALSCH: In js/$1 steht nicht $(basename "$DATEI")"; exit 1; }
 ls node_modules node_modules/xrechnung-klartext | tr '\n' ' '; echo
 cp "$BERICHT" "$2"
 for n in 1 2 3; do beispiel "$PAKET/js/$1" js $n > beispiel$n.js; done

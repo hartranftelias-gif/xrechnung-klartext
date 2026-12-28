@@ -5,9 +5,10 @@ export type Level = 'error' | 'warning' | 'info' | 'unknown';
  * verified: Erklärung mit Testrechnungen an den amtlichen Prüfregeln belegt.
  * unverified: Erklärung nur aus dem amtlichen Regeltext abgeleitet.
  * technical: technische Regel, nur Originaltext und allgemeiner Hinweis.
+ * schema: Aufbaufehler. Die Datei ist kein gültiges XML, verstößt gegen das XML-Schema, oder es passen keine Regeln.
  * unknown: Code steht in keinem der geprüften Regelwerke.
  */
-export type Status = 'verified' | 'unverified' | 'technical' | 'unknown';
+export type Status = 'verified' | 'unverified' | 'technical' | 'schema' | 'unknown';
 
 export interface Field {
   /** Feldnummer nach EN 16931, z. B. "BT-10" (Feld) oder "BG-16" (Gruppe). */
@@ -28,13 +29,16 @@ export interface Message {
   level: Level;
   /** Stufe als Wort, z. B. "Fehler". */
   levelText: string;
-  /** Was fehlt oder nicht stimmt. */
+  /** Was fehlt oder nicht stimmt. Bei Aufbaufehlern am Ende die betroffenen Elemente, wenn der Bericht sie nennt. */
   missing: string;
   /** Schritte zum Beheben. Leer bei unbekannten Codes. */
   fix: string[];
-  /** Betroffene Felder, das wichtigste zuerst. */
+  /** Betroffene Felder, das wichtigste zuerst. Leer, wenn keine bekannt sind, z. B. bei cvc-Codes. */
   fields: Field[];
-  /** Amtlicher Regeltext. null bei unbekannten Codes und bei PEPPOL-Codes (deren Originaltexte sind nicht enthalten). */
+  /**
+   * Amtlicher Regeltext, bei Aufbaufehlern die verletzte Regel, z. B. "cvc-complex-type.4" oder "not-wellformed".
+   * null bei unbekannten Codes und bei PEPPOL-Codes (deren Originaltexte sind nicht enthalten).
+   */
   original: string | null;
 }
 
@@ -45,8 +49,14 @@ export interface Result {
    * text: anderes Format, Codes im Text gesucht.
    */
   format: 'svrl' | 'svrl-incomplete' | 'text';
-  /** Jeder Code einmal, in der Reihenfolge des Berichts. */
+  /** Jeder Code einmal, in der Reihenfolge des Berichts. Nur "schema-violation" kann mehrmals vorkommen, einmal je verletzter Regel. */
   messages: Message[];
+  /**
+   * Der Grund, warum messages leer ist, sonst null. Der code ist dann einer von diesen:
+   * no-scenario-matched: Der KoSIT-Validator hat keine passenden Regeln gefunden und nichts geprüft.
+   * no-code-found: Im Text steht kein erkennbarer Code. Das heißt nicht "keine Fehler".
+   */
+  reason: Message | null;
 }
 
 export interface Options {

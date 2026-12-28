@@ -1,6 +1,6 @@
 {
   "name": "xrechnung-klartext",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Übersetzt Prüfberichte von E-Rechnungen (XRechnung, EN 16931) in Klartext: Code, Stufe, was fehlt, wie beheben, betroffenes Feld.",
   "private": true,
   "license": "(EUPL-1.2 AND Apache-2.0)",
@@ -14,6 +14,7 @@
     "js/README.en.md",
     "LIZENZEN.md",
     "REGELVERSIONEN.md",
+    "AENDERUNGEN.md",
     "lizenzen"
   ],
   "engines": {

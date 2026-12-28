@@ -1,6 +1,6 @@
 # xrechnung-klartext
 
-Version 0.1.0 · [English](README.en.md)
+Version 0.2.0 · [Änderungen](AENDERUNGEN.md) · [English](README.en.md)
 
 > **Testversion. Nicht von Fachleuten geprüft, keine Steuer- oder Rechtsberatung.**
 >
@@ -13,6 +13,8 @@ Version 0.1.0 · [English](README.en.md)
 
 **Eingabe:** der Prüfbericht einer E-Rechnung, als SVRL-XML, als XML-Bericht des KoSIT-Validators oder als Text.
 **Ausgabe:** eine Liste auf Deutsch oder Englisch. Je Fehler: Code, Stufe, was fehlt, wie man es behebt und das betroffene Feld mit XML-Pfad für CII und UBL.
+
+Scheitert die Rechnung schon vor den Regeln, erklärt das Paket auch das: Die Datei ist kein gültiges XML, ihr Aufbau stimmt nicht, oder das Prüfprogramm hat keine passenden Regeln gefunden.
 
 Das Paket prüft selbst keine Rechnungen. Den Bericht erzeugt ein Prüfprogramm, zum Beispiel der KoSIT-Validator. SVRL ist das übliche XML-Format für das Ergebnis solcher Prüfregeln.
 
@@ -52,15 +54,41 @@ wird dieser Eintrag (hier als JSON):
 }
 ```
 
+Stimmt der Aufbau der Datei nicht, steht im Bericht des KoSIT-Validators zum Beispiel:
+
+```xml
+<rep:message code="cvc-complex-type.4" level="error">Attribute 'currencyID' must appear on element 'cbc:PayableAmount'.</rep:message>
+```
+
+Daraus wird:
+
+```json
+{
+  "code": "cvc-complex-type.4",
+  "status": "schema",
+  "level": "error",
+  "levelText": "Fehler",
+  "missing": "Ein vorgeschriebenes Attribut fehlt. Betroffen: „cbc:PayableAmount“ (Attribut „currencyID“).",
+  "fix": [
+    "Das Attribut ergänzen. In UBL brauchen z. B. Beträge die Währung (currencyID=\"EUR\") und Anhänge den Dateityp (mimeCode=\"application/pdf\").",
+    "Meist ist das Programm schuld, das die Datei erzeugt hat. Dann den Anbieter fragen oder das Programm aktualisieren.",
+    "Danach die Datei neu prüfen: Es können weitere Fehler auftauchen. Manche Prüfprogramme prüfen die übrigen Regeln erst, wenn der Aufbau stimmt."
+  ],
+  "fields": [],
+  "original": "cvc-complex-type.4"
+}
+```
+
 ## Welche Codes das Paket kennt
 
-1.683 Codes aus EN 16931 (CEN), XRechnung (KoSIT) und den Peppol-Regeln, die in der XRechnung stecken:
+1.683 Codes aus EN 16931 (CEN), XRechnung (KoSIT) und den Peppol-Regeln, die in der XRechnung stecken, dazu Aufbaufehler:
 
 | `status` | Anzahl | Bedeutung |
 |---|---|---|
 | `verified` | 326 | Erklärung vorhanden und belegt: Zu jedem Code gibt es eine Testrechnung, bei der die amtliche Prüfung diesen Code meldet. Bei derselben Rechnung ohne den Fehler meldet sie ihn nicht. |
 | `unverified` | 5 | Erklärung nur aus dem Regeltext abgeleitet. Diese Regeln (BR-CO-05 bis -08, BR-CO-27) schlagen in der amtlichen Prüfung nie an. |
 | `technical` | 1.352 | Technische Regeln `CII-…` und `UBL-…`: amtlicher Originaltext und ein allgemeiner Hinweis, keine eigene Erklärung. |
+| `schema` | alle `cvc-…` | Aufbaufehler: Die Datei ist kein gültiges XML, verstößt gegen das XML-Schema, oder das Prüfprogramm hat keine passenden Regeln gefunden. 17 Codes `cvc-…` haben eine eigene Erklärung, alle übrigen einen allgemeinen Hinweis. Belegt mit absichtlich kaputten Rechnungen am KoSIT-Validator. Was ungeprüft ist, steht in [REGELVERSIONEN.md](REGELVERSIONEN.md#aufbaufehler). |
 | `unknown` | – | Der Code steht in keinem geprüften Regelwerk. Es wird nichts erfunden. |
 
 Zu den 23 Codes `PEPPOL-…` gibt es eigene Erklärungen, aber keinen Originaltext (`original` ist `null`), denn OpenPEPPOL nennt dafür keine Lizenz. Der Originaltext steht im Prüfbericht.
@@ -69,10 +97,11 @@ Geprüfte Fassungen und Besonderheiten: [REGELVERSIONEN.md](REGELVERSIONEN.md).
 
 ## Grenzen
 
-- **Schema-Fehler** werden nicht erklärt. Viele Prüfprogramme prüfen zuerst den XML-Aufbau. Schlägt das fehl, enthält der Bericht oft gar keine Regel-Codes. Im KoSIT-Bericht erscheinen Schema-Fehler als unbekannte Codes (`cvc-…`, ab Version 2.0 `schema-violation`).
-- **Eine leere Liste heißt nicht immer „fehlerfrei“.** Nur bei `format: "svrl"` wurde ein vollständiger Bericht gelesen, und auch der sagt nur etwas über die Regeln, die geprüft wurden.
+- **Aufbaufehler verdecken andere Fehler.** Viele Prüfprogramme prüfen zuerst den XML-Aufbau und die übrigen Regeln erst, wenn er stimmt. Nach dem Beheben die Datei neu prüfen: Es können weitere Fehler auftauchen.
+- **Namen bei Aufbaufehlern** nennt das Paket nur, wenn sie in einer deutschen oder englischen Meldung von Java stehen: höchstens zehn Stellen je Fehler und nur Namen ohne Umlaute. Zeile und Spalte nennt es nicht, sie stehen im Bericht des KoSIT-Validators.
+- **Eine leere Liste heißt nicht immer „fehlerfrei“.** Nur bei `format: "svrl"` wurde ein vollständiger Bericht gelesen, und auch der sagt nur etwas über die Regeln, die geprüft wurden. Verrät der Bericht, warum die Liste leer ist, steht der Grund in `reason`.
 - **Alte KoSIT-Konfigurationen verschweigen Abbrüche.** Manche Rechnungen lassen das Regelwerk abstürzen, z. B. wenn ein Betrag doppelt vorkommt. Mit der Konfiguration vom 31.08.2026 steht das im Bericht, und das Paket meldet `svrl-incomplete`. Mit den Konfigurationen bis 31.01.2026 steht im Bericht „annehmen“, und nur der Validator selbst zeigt den Fehler in seiner Ausgabe. Das kann das Paket nicht erkennen. Deshalb die neueste Konfiguration verwenden.
-- **Text:** Jeder Code zählt, auch in einem Satz wie „BR-01 ist erfüllt“. Codes müssen großgeschrieben sein, wie in den amtlichen Berichten. Die Stufe ist dann die amtliche, nicht die aus dem Bericht. Der HTML-Bericht des KoSIT-Validators gilt auch als Text. Er enthält die ganze Rechnung und den Dateinamen. Steht dort zufällig ein Code, zählt er mit. Auf dem Bildschirm schneidet der Validator lange Meldungen ab, dort fehlen Codes. Besser den XML-Bericht verwenden.
+- **Text:** Jeder Code zählt, auch in einem Satz wie „BR-01 ist erfüllt“. Codes müssen großgeschrieben sein, wie in den amtlichen Berichten. Die Stufe ist dann die amtliche, nicht die aus dem Bericht. Der HTML-Bericht des KoSIT-Validators gilt auch als Text. Er enthält die ganze Rechnung und den Dateinamen. Steht dort zufällig ein Code, zählt er mit. Auf dem Bildschirm schneidet der Validator lange Meldungen ab, dort fehlen Codes. Ist die Datei kein gültiges XML oder passen keine Regeln, steht das dort und im HTML-Bericht ohne Code: Dann sagt `reason` nur, dass kein Code zu finden war. Besser den XML-Bericht verwenden.
 - **Reine Peppol-Rechnungen** ohne XRechnung-Kennung haben zusätzliche Regeln (`DE-R-…`, weitere `PEPPOL-…`). Sie erscheinen als unbekannt.
 - **Stufen:** Es zählt die Stufe aus dem Bericht. Beim KoSIT-Validator ist es die, die auch über sein Urteil entscheidet: Er stuft einige Regeln um, z. B. BR-CL-23 vom Fehler zur Warnung. In 8.224 Berichten des Validators (elf Konfigurationen seit 2021 und die Vorschau 2.0) galt immer: Steht im Ergebnis ein Fehler oder `svrl-incomplete`, hat der Validator die Rechnung abgelehnt, sonst angenommen.
 - Die Texte sind keine Steuer- oder Rechtsberatung.
@@ -83,7 +112,7 @@ Geprüfte Fassungen und Besonderheiten: [REGELVERSIONEN.md](REGELVERSIONEN.md).
 |---|---|
 | `js/`, `php/` | die beiden Fassungen mit ihren Anleitungen |
 | `daten/` | gemeinsame Quelle: amtliche Regeltexte, Felder, Erklärungen, Nachweise |
-| `testrechnungen/` | Testrechnungen in CII und UBL: je Code eine Datei mit einem absichtlichen Fehler, dazu fehlerfreie Fassungen (`fehlerfrei-….xml`). Einen Fehler melden oft mehrere Regeln, welche, steht in `daten/nachweise.json`. |
+| `testrechnungen/` | Testrechnungen in CII und UBL: je Code eine Datei mit einem absichtlichen Fehler, dazu fehlerfreie Fassungen (`fehlerfrei-….xml`). Einen Fehler melden oft mehrere Regeln, welche, steht in `daten/nachweise.json`. Rechnungen mit Aufbaufehlern liegen nicht hier, `werkzeuge/aufbaufehler.py` baut sie selbst. |
 | `tests/` | Testfälle, die für beide Fassungen gelten |
 | `werkzeuge/` | Programme zum Bauen und Prüfen |
 
@@ -101,9 +130,9 @@ werkzeuge/regeln_holen.sh /tmp/regeln                # amtliche Prüfregeln lade
 python3 -I werkzeuge/testrechnungen.py /tmp/regeln   # alle Testrechnungen bauen und amtlich prüfen
 ```
 
-Zwei Tests haben Zeitgrenzen („riesiger SVRL-Bericht“, „riesige bösartige Eingaben bleiben schnell“). Auf einem stark ausgelasteten Rechner können sie ohne Fehler im Code fehlschlagen. Dann allein wiederholen.
+Drei Tests haben Zeitgrenzen („riesiger SVRL-Bericht“, „riesige bösartige Eingaben bleiben schnell“, „riesige bösartige Aufbaufehler bleiben schnell und richtig“). Auf einem stark ausgelasteten Rechner können sie ohne Fehler im Code fehlschlagen. Dann allein wiederholen.
 
-Weitere Werkzeuge, jeweils mit Beschreibung am Dateianfang: `validieren.py` (Rechnungen amtlich prüfen), `vergleichen.py` (JavaScript gegen PHP), `zufallseingaben.py` (verfremdete Berichte), `berichte_erfinden.py` (erfundene Berichte), `fehler_einbauen.py` (bemerken die Tests eingebaute Fehler?), `installation_pruefen.sh` (Anleitungen ausprobieren), `aussagen_pruefen.py` (stimmen die Texte auch, wenn eine Angabe fehlt?), `auswege_pruefen.py` (hilft jeder vorgeschlagene Weg wirklich?), `amtliche_faelle.py` (stimmt das Ergebnis mit den Prüffällen von CEN und KoSIT überein?), `felder_pruefen.py` und `pfade_vergleichen.py` (Feldpfade an Rechnungen und gegen die amtliche Zuordnung), `gutschriften.py` (alles noch einmal als UBL-Gutschrift), `regeln_lesen.py` und `br_co_09.py` (siehe [REGELVERSIONEN.md](REGELVERSIONEN.md)). Dort steht auch, wie man auf neue Regelfassungen umstellt.
+Weitere Werkzeuge, jeweils mit Beschreibung am Dateianfang: `validieren.py` (Rechnungen amtlich prüfen), `aufbaufehler.py` (belegt die Erklärungen zu Aufbaufehlern am KoSIT-Validator), `vergleichen.py` (JavaScript gegen PHP), `zufallseingaben.py` (verfremdete Berichte), `berichte_erfinden.py` (erfundene Berichte), `fehler_einbauen.py` (bemerken die Tests eingebaute Fehler?), `installation_pruefen.sh` (Anleitungen ausprobieren), `aussagen_pruefen.py` (stimmen die Texte auch, wenn eine Angabe fehlt?), `auswege_pruefen.py` (hilft jeder vorgeschlagene Weg wirklich?), `amtliche_faelle.py` (stimmt das Ergebnis mit den Prüffällen von CEN und KoSIT überein?), `felder_pruefen.py` und `pfade_vergleichen.py` (Feldpfade an Rechnungen und gegen die amtliche Zuordnung), `gutschriften.py` (alles noch einmal als UBL-Gutschrift), `regeln_lesen.py` und `br_co_09.py` (siehe [REGELVERSIONEN.md](REGELVERSIONEN.md)). Dort steht auch, wie man auf neue Regelfassungen umstellt.
 
 ## Lizenz
 
