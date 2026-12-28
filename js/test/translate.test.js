@@ -177,3 +177,35 @@ test('riesige bösartige Eingaben bleiben schnell', () => {
     assert.ok(Date.now() - start < 5000, `${name}: ${Date.now() - start} ms`);
   }
 });
+
+// Aufbaufehler: Die Rechnung scheitert schon vor den Geschäftsregeln. Je Meldung: Code, Status, Stufe,
+// bei Status "schema" auch die verletzte Regel (original) und die im Text genannte Stelle.
+const structureCases = require('../../tests/aufbau.json');
+const short = (m, label) => m && [m.code, m.status, m.level, ...(m.status === 'schema' ? [m.original, affected(m, label)] : [])];
+const affected = (m, label) => (new RegExp(` ${label}: (.+)\\.$`, 's').exec(m.missing) || [null, null])[1];
+const quoted = (text) => (text || '').match(/[„"][^„“"]+[“"]/g)?.map((x) => x.slice(1, -1)) ?? [];
+
+for (const c of structureCases) {
+  test(`Aufbau: ${c.name}`, () => {
+    const de = translate(c.report);
+    const en = translate(c.report, { language: 'en' });
+    assert.equal(de.format, c.format);
+    assert.deepEqual(de.messages.map((m) => short(m, 'Betroffen')), c.messages);
+    assert.deepEqual(short(de.reason, 'Betroffen'), c.reason);
+    assert.deepEqual(Object.keys(de), ['format', 'messages', 'reason']);
+    // Englisch: dieselben Codes, Stufen und Namen
+    const same = (m, label) => m && [m.code, m.status, m.level, m.original, m.fix.length, quoted(affected(m, label))];
+    assert.deepEqual(en.messages.map((m) => same(m, 'Affected')), de.messages.map((m) => same(m, 'Betroffen')));
+    assert.deepEqual(same(en.reason, 'Affected'), same(de.reason, 'Betroffen'));
+    for (const [result, more] of [[de, /weitere Fehler/], [en, /further errors/]]) {
+      for (const m of [...result.messages, result.reason]) {
+        if (!m) continue;
+        assert.deepEqual(Object.keys(m), ['code', 'status', 'level', 'levelText', 'missing', 'fix', 'fields', 'original']);
+        assert.doesNotMatch(JSON.stringify([m.code, m.missing, m.fix, m.fields]), /[<>]|script/);
+        if (m.status !== 'schema') continue;
+        assert.ok(m.fix.length >= 2, m.code);
+        assert.match(m.fix[m.fix.length - 1], more); // Danach können weitere Fehler auftauchen
+      }
+    }
+  });
+}

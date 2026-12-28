@@ -208,5 +208,49 @@ test('riesige bösartige Eingaben bleiben schnell', static function (): void {
     }
 });
 
+// Aufbaufehler: Die Rechnung scheitert schon vor den Geschäftsregeln. Je Meldung: Code, Status, Stufe,
+// bei Status "schema" auch die verletzte Regel (original) und die im Text genannte Stelle.
+$affected = static function (array $m, string $label): ?string {
+    return preg_match("/ $label: (.+)\\.$/sD", $m['missing'], $found) === 1 ? $found[1] : null;
+};
+$short = static function (?array $m, string $label) use ($affected): ?array {
+    return $m === null ? null : array_merge([$m['code'], $m['status'], $m['level']], $m['status'] === 'schema' ? [$m['original'], $affected($m, $label)] : []);
+};
+$quoted = static function (?string $text): array {
+    preg_match_all('/[„"]([^„“"]+)[“"]/u', (string) $text, $found);
+    return $found[1];
+};
+$structureCases = json_decode(file_get_contents(__DIR__ . '/../../tests/aufbau.json'), true, 16, JSON_THROW_ON_ERROR);
+foreach ($structureCases as $c) {
+    test("Aufbau: {$c['name']}", static function () use ($c, $affected, $short, $quoted): void {
+        $de = Translator::translate($c['report']);
+        $en = Translator::translate($c['report'], 'en');
+        same($de['format'], $c['format'], 'format');
+        same(array_map(static function (array $m) use ($short): array {
+            return $short($m, 'Betroffen');
+        }, $de['messages']), $c['messages'], 'messages');
+        same($short($de['reason'], 'Betroffen'), $c['reason'], 'reason');
+        same(array_keys($de), ['format', 'messages', 'reason']);
+        // Englisch: dieselben Codes, Stufen und Namen
+        $list = static function (array $result, string $label) use ($affected, $quoted): array {
+            return array_map(static function (?array $m) use ($label, $affected, $quoted): ?array {
+                return $m === null ? null : [$m['code'], $m['status'], $m['level'], $m['original'], count($m['fix']), $quoted($affected($m, $label))];
+            }, array_merge($result['messages'], [$result['reason']]));
+        };
+        same($list($en, 'Affected'), $list($de, 'Betroffen'), 'englisch');
+        foreach ([[$de, 'weitere Fehler'], [$en, 'further errors']] as [$result, $more]) {
+            foreach (array_filter(array_merge($result['messages'], [$result['reason']])) as $m) {
+                same(array_keys($m), ['code', 'status', 'level', 'levelText', 'missing', 'fix', 'fields', 'original']);
+                $out = json_encode([$m['code'], $m['missing'], $m['fix'], $m['fields']], JSON_THROW_ON_ERROR);
+                ok(preg_match('/[<>]|script/', $out) === 0, "Inhalt des Berichts in der Ausgabe: $out");
+                if ($m['status'] === 'schema') {
+                    ok(count($m['fix']) >= 2, $m['code']);
+                    ok(strpos(end($m['fix']), $more) !== false, 'Hinweis auf weitere Fehler fehlt'); // Danach können weitere Fehler auftauchen
+                }
+            }
+        }
+    });
+}
+
 echo "$count Tests, $failed fehlgeschlagen (PHP ", PHP_VERSION, ")\n";
 exit($failed === 0 ? 0 : 1);
