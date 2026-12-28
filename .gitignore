@@ -1,0 +1,6 @@
+# Entsteht beim Installieren und Testen, gehört nicht ins Repo
+node_modules/
+vendor/
+composer.lock
+__pycache__/
+*.tgz

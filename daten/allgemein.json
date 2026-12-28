@@ -1,0 +1,32 @@
+{
+ "levels": {
+  "de": { "error": "Fehler", "warning": "Warnung", "info": "Hinweis", "unknown": "unbekannt" },
+  "en": { "error": "Error", "warning": "Warning", "info": "Notice", "unknown": "unknown" }
+ },
+ "technical": {
+  "de": {
+   "missing": "Technische Regel zum Aufbau der XML-Datei. Was genau nicht stimmt, sagt der englische Originaltext.",
+   "fix": [
+    "Im Originaltext nachsehen, welches XML-Element gemeint ist. Meist darf es nicht oder nur einmal vorkommen, seltener fehlt es.",
+    "Anpassen muss das in der Regel das Programm, das die XML-Datei erzeugt. In den Rechnungsdaten lässt es sich meist nicht beheben."
+   ]
+  },
+  "en": {
+   "missing": "Technical rule about the structure of the XML file. The original text says exactly what is wrong.",
+   "fix": [
+    "Check in the original text which XML element is meant. Usually it must not occur or may occur only once, less often it is missing.",
+    "As a rule, the program that creates the XML file has to be changed. It can usually not be fixed in the invoice data."
+   ]
+  }
+ },
+ "unknown": {
+  "de": {
+   "missing": "Unbekannter Code: Er steht in keinem der geprüften offiziellen Regelwerke.",
+   "fix": []
+  },
+  "en": {
+   "missing": "Unknown code: It is not part of any of the official rule sets checked.",
+   "fix": []
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "xrechnung-klartext/xrechnung-klartext",
+    "description": "Übersetzt Prüfberichte von E-Rechnungen (XRechnung, EN 16931) in Klartext: Code, Stufe, was fehlt, wie beheben, betroffenes Feld.",
+    "version": "0.1.0",
+    "type": "library",
+    "license": "(EUPL-1.2 and Apache-2.0)",
+    "require": {
+        "php": ">=7.4",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "XRechnungKlartext\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "@php php/tests/run.php"
+    }
+}

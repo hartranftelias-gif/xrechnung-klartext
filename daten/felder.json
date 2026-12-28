@@ -1,0 +1,1066 @@
+{
+ "BG-3": {
+  "de": "Verweis auf eine vorausgegangene Rechnung",
+  "en": "Preceding Invoice reference (group)",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceReferencedDocument",
+  "ubl": "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference",
+  "ublCreditNote": "/cn:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference"
+ },
+ "BG-4": {
+  "de": "Verkäufer",
+  "en": "Seller",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty"
+ },
+ "BG-5": {
+  "de": "Anschrift des Verkäufers",
+  "en": "Seller postal address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress"
+ },
+ "BG-6": {
+  "de": "Kontaktangaben des Verkäufers",
+  "en": "Seller contact",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact"
+ },
+ "BG-8": {
+  "de": "Anschrift des Käufers",
+  "en": "Buyer postal address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress"
+ },
+ "BG-10": {
+  "de": "Zahlungsempfänger",
+  "en": "Payee",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty",
+  "ubl": "/ubl:Invoice/cac:PayeeParty",
+  "ublCreditNote": "/cn:CreditNote/cac:PayeeParty"
+ },
+ "BG-11": {
+  "de": "Steuervertreter des Verkäufers",
+  "en": "Seller tax representative party",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty",
+  "ubl": "/ubl:Invoice/cac:TaxRepresentativeParty",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxRepresentativeParty"
+ },
+ "BG-12": {
+  "de": "Anschrift des Steuervertreters",
+  "en": "Seller tax representative postal address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress",
+  "ubl": "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress"
+ },
+ "BG-14": {
+  "de": "Abrechnungszeitraum",
+  "en": "Invoicing period",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:BillingSpecifiedPeriod",
+  "ubl": "/ubl:Invoice/cac:InvoicePeriod",
+  "ublCreditNote": "/cn:CreditNote/cac:InvoicePeriod"
+ },
+ "BG-15": {
+  "de": "Lieferanschrift",
+  "en": "Deliver to address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress",
+  "ubl": "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address",
+  "ublCreditNote": "/cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address"
+ },
+ "BG-16": {
+  "de": "Zahlungsangaben",
+  "en": "Payment instructions",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans"
+ },
+ "BG-17": {
+  "de": "Überweisung",
+  "en": "Credit transfer",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayeePartyCreditorFinancialAccount",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount"
+ },
+ "BG-18": {
+  "de": "Zahlungskarte",
+  "en": "Payment card information",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:CardAccount"
+ },
+ "BG-19": {
+  "de": "Lastschrift",
+  "en": "Direct debit",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:PaymentMandate"
+ },
+ "BG-20": {
+  "de": "Nachlass auf Rechnungsebene",
+  "en": "Document level allowance",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']"
+ },
+ "BG-21": {
+  "de": "Zuschlag auf Rechnungsebene",
+  "en": "Document level charge",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']"
+ },
+ "BG-23": {
+  "de": "Umsatzsteueraufschlüsselung",
+  "en": "VAT breakdown",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal"
+ },
+ "BG-24": {
+  "de": "Rechnungsbegründende Unterlage",
+  "en": "Additional supporting document",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode='916']",
+  "ubl": "/ubl:Invoice/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode='130')]",
+  "ublCreditNote": "/cn:CreditNote/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode='130' or cbc:DocumentTypeCode='50')]"
+ },
+ "BG-25": {
+  "de": "Rechnungsposition",
+  "en": "Invoice line",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine"
+ },
+ "BG-26": {
+  "de": "Abrechnungszeitraum der Position",
+  "en": "Invoice line period",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:BillingSpecifiedPeriod",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod"
+ },
+ "BG-27": {
+  "de": "Nachlass auf Positionsebene",
+  "en": "Invoice line allowance",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']"
+ },
+ "BG-28": {
+  "de": "Zuschlag auf Positionsebene",
+  "en": "Invoice line charge",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']"
+ },
+ "BG-32": {
+  "de": "Artikelattribut",
+  "en": "Item attribute",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty"
+ },
+ "BG-DEX-01": {
+  "de": "Unterposition (Sub Invoice Line)",
+  "en": "Sub invoice line",
+  "cii": null,
+  "ubl": "/ubl:Invoice/cac:InvoiceLine//cac:SubInvoiceLine",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine//cac:SubCreditNoteLine"
+ },
+ "BG-DEX-06": {
+  "de": "Umsatzsteuer der Unterposition",
+  "en": "Sub invoice line VAT information",
+  "cii": null,
+  "ubl": "/ubl:Invoice/cac:InvoiceLine//cac:SubInvoiceLine/cac:Item/cac:ClassifiedTaxCategory",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine//cac:SubCreditNoteLine/cac:Item/cac:ClassifiedTaxCategory"
+ },
+ "BG-DEX-09": {
+  "de": "Zahlung eines Dritten (Third Party Payment)",
+  "en": "Third party payment",
+  "cii": null,
+  "ubl": "/ubl:Invoice/cac:PrepaidPayment",
+  "ublCreditNote": null
+ },
+ "BT-1": {
+  "de": "Rechnungsnummer",
+  "en": "Invoice number",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:ID",
+  "ubl": "/ubl:Invoice/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cbc:ID"
+ },
+ "BT-2": {
+  "de": "Rechnungsdatum",
+  "en": "Invoice issue date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:IssueDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cbc:IssueDate",
+  "ublCreditNote": "/cn:CreditNote/cbc:IssueDate"
+ },
+ "BT-3": {
+  "de": "Code für die Rechnungsart",
+  "en": "Invoice type code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:TypeCode",
+  "ubl": "/ubl:Invoice/cbc:InvoiceTypeCode",
+  "ublCreditNote": "/cn:CreditNote/cbc:CreditNoteTypeCode"
+ },
+ "BT-5": {
+  "de": "Rechnungswährung",
+  "en": "Invoice currency code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceCurrencyCode",
+  "ubl": "/ubl:Invoice/cbc:DocumentCurrencyCode",
+  "ublCreditNote": "/cn:CreditNote/cbc:DocumentCurrencyCode"
+ },
+ "BT-6": {
+  "de": "Währung für die Umsatzsteuer (Abrechnungswährung)",
+  "en": "VAT accounting currency code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:TaxCurrencyCode",
+  "ubl": "/ubl:Invoice/cbc:TaxCurrencyCode",
+  "ublCreditNote": "/cn:CreditNote/cbc:TaxCurrencyCode"
+ },
+ "BT-7": {
+  "de": "Datum der Steuerfälligkeit",
+  "en": "Value added tax point date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:TaxPointDate/udt:DateString",
+  "ubl": "/ubl:Invoice/cbc:TaxPointDate",
+  "ublCreditNote": "/cn:CreditNote/cbc:TaxPointDate"
+ },
+ "BT-8": {
+  "de": "Code für das Datum der Steuerfälligkeit",
+  "en": "Value added tax point date code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:DueDateTypeCode",
+  "ubl": "/ubl:Invoice/cac:InvoicePeriod/cbc:DescriptionCode",
+  "ublCreditNote": "/cn:CreditNote/cac:InvoicePeriod/cbc:DescriptionCode"
+ },
+ "BT-9": {
+  "de": "Fälligkeitsdatum",
+  "en": "Payment due date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DueDateDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cbc:DueDate",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cbc:PaymentDueDate"
+ },
+ "BT-10": {
+  "de": "Käuferreferenz (bei Behörden: Leitweg-ID)",
+  "en": "Buyer reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerReference",
+  "ubl": "/ubl:Invoice/cbc:BuyerReference",
+  "ublCreditNote": "/cn:CreditNote/cbc:BuyerReference"
+ },
+ "BT-12": {
+  "de": "Vertragsnummer",
+  "en": "Contract reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:ContractReferencedDocument/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:ContractDocumentReference/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:ContractDocumentReference/cbc:ID"
+ },
+ "BT-13": {
+  "de": "Bestellnummer",
+  "en": "Purchase order reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerOrderReferencedDocument/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:OrderReference/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:OrderReference/cbc:ID"
+ },
+ "BT-14": {
+  "de": "Auftragsnummer",
+  "en": "Sales order reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerOrderReferencedDocument/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:OrderReference/cbc:SalesOrderID",
+  "ublCreditNote": "/cn:CreditNote/cac:OrderReference/cbc:SalesOrderID"
+ },
+ "BT-17": {
+  "de": "Vergabe- oder Losnummer",
+  "en": "Tender or lot reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode='50']/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:OriginatorDocumentReference/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:OriginatorDocumentReference/cbc:ID"
+ },
+ "BT-18": {
+  "de": "Kennung des abgerechneten Objekts",
+  "en": "Invoiced object identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode='130']/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:DocumentTypeCode='130']/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode='130']/cbc:ID"
+ },
+ "BT-20": {
+  "de": "Zahlungsbedingungen",
+  "en": "Payment terms",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:Description",
+  "ubl": "/ubl:Invoice/cac:PaymentTerms/cbc:Note",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentTerms/cbc:Note"
+ },
+ "BT-21": {
+  "de": "Betreff-Code der Bemerkung",
+  "en": "Invoice note subject code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocument/ram:IncludedNote/ram:SubjectCode",
+  "ubl": "/ubl:Invoice/cbc:Note",
+  "ublCreditNote": "/cn:CreditNote/cbc:Note"
+ },
+ "BT-23": {
+  "de": "Geschäftsprozess",
+  "en": "Business process type",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext/ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID",
+  "ubl": "/ubl:Invoice/cbc:ProfileID",
+  "ublCreditNote": "/cn:CreditNote/cbc:ProfileID"
+ },
+ "BT-24": {
+  "de": "Spezifikationskennung",
+  "en": "Specification identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:ExchangedDocumentContext/ram:GuidelineSpecifiedDocumentContextParameter/ram:ID",
+  "ubl": "/ubl:Invoice/cbc:CustomizationID",
+  "ublCreditNote": "/cn:CreditNote/cbc:CustomizationID"
+ },
+ "BT-25": {
+  "de": "Nummer der vorausgegangenen Rechnung",
+  "en": "Preceding Invoice reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceReferencedDocument/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID"
+ },
+ "BT-26": {
+  "de": "Datum der vorausgegangenen Rechnung",
+  "en": "Preceding Invoice issue date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceReferencedDocument/ram:FormattedIssueDateTime/qdt:DateTimeString",
+  "ubl": "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate",
+  "ublCreditNote": "/cn:CreditNote/cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate"
+ },
+ "BT-27": {
+  "de": "Name des Verkäufers",
+  "en": "Seller name",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:Name",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+ },
+ "BT-29": {
+  "de": "Kennung des Verkäufers",
+  "en": "Seller identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/*[self::ram:ID or self::ram:GlobalID]",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[not(@schemeID='SEPA')]",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[not(@schemeID='SEPA')]"
+ },
+ "BT-30": {
+  "de": "Registernummer des Verkäufers",
+  "en": "Seller legal registration identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:ID",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+ },
+ "BT-31": {
+  "de": "USt-IdNr. des Verkäufers",
+  "en": "Seller VAT identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID='VA']",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID"
+ },
+ "BT-32": {
+  "de": "Steuernummer des Verkäufers",
+  "en": "Seller tax registration identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID='FC']",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[not(cac:TaxScheme/cbc:ID='VAT')]/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[not(cac:TaxScheme/cbc:ID='VAT')]/cbc:CompanyID"
+ },
+ "BT-34": {
+  "de": "Elektronische Adresse des Verkäufers",
+  "en": "Seller electronic address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:URIUniversalCommunication/ram:URIID",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID"
+ },
+ "BT-37": {
+  "de": "Ort des Verkäufers",
+  "en": "Seller city",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CityName",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName"
+ },
+ "BT-38": {
+  "de": "Postleitzahl des Verkäufers",
+  "en": "Seller post code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:PostcodeCode",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+ },
+ "BT-40": {
+  "de": "Ländercode des Verkäufers",
+  "en": "Seller country code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CountryID",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+ },
+ "BT-41": {
+  "de": "Kontaktstelle des Verkäufers (Person oder Abteilung)",
+  "en": "Seller contact point",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact/*[self::ram:PersonName or self::ram:DepartmentName]",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Name"
+ },
+ "BT-42": {
+  "de": "Telefonnummer des Verkäufers",
+  "en": "Seller contact telephone number",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:CompleteNumber",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telephone"
+ },
+ "BT-43": {
+  "de": "E-Mail-Adresse des Verkäufers",
+  "en": "Seller contact email address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:URIID",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail"
+ },
+ "BT-44": {
+  "de": "Name des Käufers",
+  "en": "Buyer name",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:Name",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+ },
+ "BT-46": {
+  "de": "Kennung des Käufers",
+  "en": "Buyer identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/*[self::ram:ID or self::ram:GlobalID]",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID"
+ },
+ "BT-47": {
+  "de": "Registernummer des Käufers",
+  "en": "Buyer legal registration identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:ID",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID"
+ },
+ "BT-48": {
+  "de": "USt-IdNr. des Käufers",
+  "en": "Buyer VAT identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID='VA']",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID"
+ },
+ "BT-49": {
+  "de": "Elektronische Adresse des Käufers",
+  "en": "Buyer electronic address",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:URIID",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID"
+ },
+ "BT-52": {
+  "de": "Ort des Käufers",
+  "en": "Buyer city",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CityName",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName"
+ },
+ "BT-53": {
+  "de": "Postleitzahl des Käufers",
+  "en": "Buyer post code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:PostcodeCode",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone"
+ },
+ "BT-55": {
+  "de": "Ländercode des Käufers",
+  "en": "Buyer country code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CountryID",
+  "ubl": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+ },
+ "BT-59": {
+  "de": "Name des Zahlungsempfängers",
+  "en": "Payee name",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty/ram:Name",
+  "ubl": "/ubl:Invoice/cac:PayeeParty/cac:PartyName/cbc:Name",
+  "ublCreditNote": "/cn:CreditNote/cac:PayeeParty/cac:PartyName/cbc:Name"
+ },
+ "BT-60": {
+  "de": "Kennung des Zahlungsempfängers",
+  "en": "Payee identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty/*[self::ram:ID or self::ram:GlobalID]",
+  "ubl": "/ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID[not(@schemeID='SEPA')]",
+  "ublCreditNote": "/cn:CreditNote/cac:PayeeParty/cac:PartyIdentification/cbc:ID[not(@schemeID='SEPA')]"
+ },
+ "BT-61": {
+  "de": "Registernummer des Zahlungsempfängers",
+  "en": "Payee legal registration identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:PayeeTradeParty/ram:SpecifiedLegalOrganization/ram:ID",
+  "ubl": "/ubl:Invoice/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:PayeeParty/cac:PartyLegalEntity/cbc:CompanyID"
+ },
+ "BT-62": {
+  "de": "Name des Steuervertreters",
+  "en": "Seller tax representative name",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:Name",
+  "ubl": "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxRepresentativeParty/cac:PartyName/cbc:Name"
+ },
+ "BT-63": {
+  "de": "USt-IdNr. des Steuervertreters",
+  "en": "Seller tax representative VAT identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID='VA']",
+  "ubl": "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID"
+ },
+ "BT-69": {
+  "de": "Ländercode des Steuervertreters",
+  "en": "Tax representative country code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:PostalTradeAddress/ram:CountryID",
+  "ubl": "/ubl:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+ },
+ "BT-71": {
+  "de": "Kennung des Lieferorts",
+  "en": "Deliver to location identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/*[self::ram:ID or self::ram:GlobalID]",
+  "ubl": "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cbc:ID"
+ },
+ "BT-72": {
+  "de": "Lieferdatum",
+  "en": "Actual delivery date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ActualDeliverySupplyChainEvent/ram:OccurrenceDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cac:Delivery/cbc:ActualDeliveryDate",
+  "ublCreditNote": "/cn:CreditNote/cac:Delivery/cbc:ActualDeliveryDate"
+ },
+ "BT-73": {
+  "de": "Beginn des Abrechnungszeitraums",
+  "en": "Invoicing period start date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:BillingSpecifiedPeriod/ram:StartDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cac:InvoicePeriod/cbc:StartDate",
+  "ublCreditNote": "/cn:CreditNote/cac:InvoicePeriod/cbc:StartDate"
+ },
+ "BT-74": {
+  "de": "Ende des Abrechnungszeitraums",
+  "en": "Invoicing period end date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:BillingSpecifiedPeriod/ram:EndDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cac:InvoicePeriod/cbc:EndDate",
+  "ublCreditNote": "/cn:CreditNote/cac:InvoicePeriod/cbc:EndDate"
+ },
+ "BT-77": {
+  "de": "Ort der Lieferanschrift",
+  "en": "Deliver to city",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:CityName",
+  "ubl": "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName",
+  "ublCreditNote": "/cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:CityName"
+ },
+ "BT-78": {
+  "de": "Postleitzahl der Lieferanschrift",
+  "en": "Deliver to post code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:PostcodeCode",
+  "ubl": "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone",
+  "ublCreditNote": "/cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cbc:PostalZone"
+ },
+ "BT-80": {
+  "de": "Ländercode der Lieferanschrift",
+  "en": "Deliver to country code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeDelivery/ram:ShipToTradeParty/ram:PostalTradeAddress/ram:CountryID",
+  "ubl": "/ubl:Invoice/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode",
+  "ublCreditNote": "/cn:CreditNote/cac:Delivery/cac:DeliveryLocation/cac:Address/cac:Country/cbc:IdentificationCode"
+ },
+ "BT-81": {
+  "de": "Code für die Zahlungsart",
+  "en": "Payment means type code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:TypeCode",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cbc:PaymentMeansCode"
+ },
+ "BT-84": {
+  "de": "Kontonummer für die Überweisung (IBAN)",
+  "en": "Payment account identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayeePartyCreditorFinancialAccount/*[self::ram:IBANID or self::ram:ProprietaryID]",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID"
+ },
+ "BT-87": {
+  "de": "Kartennummer (gekürzt)",
+  "en": "Payment card primary account number",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:ApplicableTradeSettlementFinancialCard/ram:ID",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:CardAccount/cbc:PrimaryAccountNumberID"
+ },
+ "BT-89": {
+  "de": "Mandatsreferenz",
+  "en": "Mandate reference identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cbc:ID"
+ },
+ "BT-90": {
+  "de": "Gläubiger-ID",
+  "en": "Bank assigned creditor identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:CreditorReferenceID",
+  "ubl": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA'] | /ubl:Invoice/cac:PayeeParty/cac:PartyIdentification/cbc:ID[@schemeID='SEPA']",
+  "ublCreditNote": "/cn:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA'] | /cn:CreditNote/cac:PayeeParty/cac:PartyIdentification/cbc:ID[@schemeID='SEPA']"
+ },
+ "BT-91": {
+  "de": "Belastetes Konto (IBAN des Käufers)",
+  "en": "Debited account identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementPaymentMeans/ram:PayerPartyDebtorFinancialAccount/ram:IBANID",
+  "ubl": "/ubl:Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:PaymentMeans/cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID"
+ },
+ "BT-92": {
+  "de": "Betrag des Nachlasses",
+  "en": "Document level allowance amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:ActualAmount",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount"
+ },
+ "BT-93": {
+  "de": "Grundbetrag des Nachlasses",
+  "en": "Document level allowance base amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:BasisAmount",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:BaseAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:BaseAmount"
+ },
+ "BT-94": {
+  "de": "Prozentsatz des Nachlasses",
+  "en": "Document level allowance percentage",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:CalculationPercent",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:MultiplierFactorNumeric",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:MultiplierFactorNumeric"
+ },
+ "BT-95": {
+  "de": "Umsatzsteuerkategorie des Nachlasses",
+  "en": "Document level allowance VAT category code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:CategoryTradeTax/ram:CategoryCode",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cac:TaxCategory/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cac:TaxCategory/cbc:ID"
+ },
+ "BT-96": {
+  "de": "Umsatzsteuersatz des Nachlasses",
+  "en": "Document level allowance VAT rate",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:CategoryTradeTax/ram:RateApplicablePercent",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cac:TaxCategory/cbc:Percent",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cac:TaxCategory/cbc:Percent"
+ },
+ "BT-97": {
+  "de": "Grund des Nachlasses",
+  "en": "Document level allowance reason",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:Reason",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReason",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReason"
+ },
+ "BT-98": {
+  "de": "Code für den Grund des Nachlasses",
+  "en": "Document level allowance reason code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:ReasonCode",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReasonCode",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReasonCode"
+ },
+ "BT-99": {
+  "de": "Betrag des Zuschlags",
+  "en": "Document level charge amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:ActualAmount",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount"
+ },
+ "BT-100": {
+  "de": "Grundbetrag des Zuschlags",
+  "en": "Document level charge base amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:BasisAmount",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:BaseAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:BaseAmount"
+ },
+ "BT-101": {
+  "de": "Prozentsatz des Zuschlags",
+  "en": "Document level charge percentage",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:CalculationPercent",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:MultiplierFactorNumeric",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:MultiplierFactorNumeric"
+ },
+ "BT-102": {
+  "de": "Umsatzsteuerkategorie des Zuschlags",
+  "en": "Document level charge VAT category code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:CategoryTradeTax/ram:CategoryCode",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cac:TaxCategory/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cac:TaxCategory/cbc:ID"
+ },
+ "BT-103": {
+  "de": "Umsatzsteuersatz des Zuschlags",
+  "en": "Document level charge VAT rate",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:CategoryTradeTax/ram:RateApplicablePercent",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cac:TaxCategory/cbc:Percent",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cac:TaxCategory/cbc:Percent"
+ },
+ "BT-104": {
+  "de": "Grund des Zuschlags",
+  "en": "Document level charge reason",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:Reason",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReason",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReason"
+ },
+ "BT-105": {
+  "de": "Code für den Grund des Zuschlags",
+  "en": "Document level charge reason code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:ReasonCode",
+  "ubl": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReasonCode",
+  "ublCreditNote": "/cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReasonCode"
+ },
+ "BT-106": {
+  "de": "Summe der Positionsbeträge (netto)",
+  "en": "Sum of Invoice line net amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:LineTotalAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:LineExtensionAmount"
+ },
+ "BT-107": {
+  "de": "Summe der Nachlässe",
+  "en": "Sum of allowances on document level",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:AllowanceTotalAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount"
+ },
+ "BT-108": {
+  "de": "Summe der Zuschläge",
+  "en": "Sum of charges on document level",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:ChargeTotalAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount"
+ },
+ "BT-109": {
+  "de": "Rechnungsbetrag ohne Umsatzsteuer",
+  "en": "Invoice total amount without VAT",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxBasisTotalAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"
+ },
+ "BT-110": {
+  "de": "Umsatzsteuerbetrag der Rechnung",
+  "en": "Invoice total VAT amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount[@currencyID=../../ram:InvoiceCurrencyCode]",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount[@currencyID=../../cbc:DocumentCurrencyCode]",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cbc:TaxAmount[@currencyID=../../cbc:DocumentCurrencyCode]"
+ },
+ "BT-111": {
+  "de": "Umsatzsteuerbetrag in der Abrechnungswährung",
+  "en": "Invoice total VAT amount in accounting currency",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount[@currencyID=../../ram:TaxCurrencyCode]",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cbc:TaxAmount[@currencyID=../../cbc:TaxCurrencyCode]",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cbc:TaxAmount[@currencyID=../../cbc:TaxCurrencyCode]"
+ },
+ "BT-112": {
+  "de": "Rechnungsbetrag mit Umsatzsteuer",
+  "en": "Invoice total amount with VAT",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:GrandTotalAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"
+ },
+ "BT-113": {
+  "de": "Bereits gezahlter Betrag",
+  "en": "Paid amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TotalPrepaidAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:PrepaidAmount"
+ },
+ "BT-114": {
+  "de": "Rundungsbetrag",
+  "en": "Rounding amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:RoundingAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:PayableRoundingAmount"
+ },
+ "BT-115": {
+  "de": "Fälliger Betrag",
+  "en": "Amount due for payment",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:DuePayableAmount",
+  "ubl": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:LegalMonetaryTotal/cbc:PayableAmount"
+ },
+ "BT-116": {
+  "de": "Bemessungsgrundlage je Umsatzsteuerkategorie",
+  "en": "VAT category taxable amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:BasisAmount",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount"
+ },
+ "BT-117": {
+  "de": "Steuerbetrag je Umsatzsteuerkategorie",
+  "en": "VAT category tax amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:CalculatedAmount",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount"
+ },
+ "BT-118": {
+  "de": "Umsatzsteuerkategorie",
+  "en": "VAT category code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID"
+ },
+ "BT-119": {
+  "de": "Umsatzsteuersatz der Kategorie",
+  "en": "VAT category rate",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:RateApplicablePercent",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent"
+ },
+ "BT-120": {
+  "de": "Befreiungsgrund (Text)",
+  "en": "VAT exemption reason text",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:ExemptionReason",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason"
+ },
+ "BT-121": {
+  "de": "Befreiungsgrund (Code)",
+  "en": "VAT exemption reason code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax/ram:ExemptionReasonCode",
+  "ubl": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode",
+  "ublCreditNote": "/cn:CreditNote/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+ },
+ "BT-122": {
+  "de": "Kennung der Unterlage",
+  "en": "Supporting document reference",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument[ram:TypeCode='916']/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode='130')]/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode='130' or cbc:DocumentTypeCode='50')]/cbc:ID"
+ },
+ "BT-123": {
+  "de": "Beschreibung der Unterlage",
+  "en": "Supporting document description",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument/ram:Name",
+  "ubl": "/ubl:Invoice/cac:AdditionalDocumentReference/cbc:DocumentDescription",
+  "ublCreditNote": "/cn:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription"
+ },
+ "BT-124": {
+  "de": "Internetadresse der Unterlage",
+  "en": "External document location",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument/ram:URIID",
+  "ubl": "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI",
+  "ublCreditNote": "/cn:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI"
+ },
+ "BT-125": {
+  "de": "Angehängtes Dokument",
+  "en": "Attached document",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument/ram:AttachmentBinaryObject",
+  "ubl": "/ubl:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+  "ublCreditNote": "/cn:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject"
+ },
+ "BT-126": {
+  "de": "Positionsnummer",
+  "en": "Invoice line identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:AssociatedDocumentLineDocument/ram:LineID",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cbc:ID"
+ },
+ "BT-128": {
+  "de": "Kennung des Objekts der Position",
+  "en": "Invoice line object identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:AdditionalReferencedDocument[ram:TypeCode='130']/ram:IssuerAssignedID",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:DocumentReference[cbc:DocumentTypeCode='130']/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:DocumentReference[cbc:DocumentTypeCode='130']/cbc:ID"
+ },
+ "BT-129": {
+  "de": "Menge",
+  "en": "Invoiced quantity",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeDelivery/ram:BilledQuantity",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity"
+ },
+ "BT-130": {
+  "de": "Einheit der Menge",
+  "en": "Invoiced quantity unit of measure code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeDelivery/ram:BilledQuantity/@unitCode",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity/@unitCode"
+ },
+ "BT-131": {
+  "de": "Nettobetrag der Position",
+  "en": "Invoice line net amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeSettlementLineMonetarySummation/ram:LineTotalAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cbc:LineExtensionAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cbc:LineExtensionAmount"
+ },
+ "BT-134": {
+  "de": "Beginn des Zeitraums der Position",
+  "en": "Invoice line period start date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:BillingSpecifiedPeriod/ram:StartDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:StartDate",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:StartDate"
+ },
+ "BT-135": {
+  "de": "Ende des Zeitraums der Position",
+  "en": "Invoice line period end date",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:BillingSpecifiedPeriod/ram:EndDateTime/udt:DateTimeString",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:InvoicePeriod/cbc:EndDate",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:InvoicePeriod/cbc:EndDate"
+ },
+ "BT-136": {
+  "de": "Betrag des Positionsnachlasses",
+  "en": "Invoice line allowance amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:ActualAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount"
+ },
+ "BT-137": {
+  "de": "Grundbetrag des Positionsnachlasses",
+  "en": "Invoice line allowance base amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:BasisAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:BaseAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:BaseAmount"
+ },
+ "BT-138": {
+  "de": "Prozentsatz des Positionsnachlasses",
+  "en": "Invoice line allowance percentage",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:CalculationPercent",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:MultiplierFactorNumeric",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:MultiplierFactorNumeric"
+ },
+ "BT-139": {
+  "de": "Grund des Positionsnachlasses",
+  "en": "Invoice line allowance reason",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:Reason",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReason",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReason"
+ },
+ "BT-140": {
+  "de": "Code für den Grund des Positionsnachlasses",
+  "en": "Invoice line allowance reason code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='false']/ram:ReasonCode",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReasonCode",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:AllowanceChargeReasonCode"
+ },
+ "BT-141": {
+  "de": "Betrag des Positionszuschlags",
+  "en": "Invoice line charge amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:ActualAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount"
+ },
+ "BT-142": {
+  "de": "Grundbetrag des Positionszuschlags",
+  "en": "Invoice line charge base amount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:BasisAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:BaseAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:BaseAmount"
+ },
+ "BT-143": {
+  "de": "Prozentsatz des Positionszuschlags",
+  "en": "Invoice line charge percentage",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:CalculationPercent",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:MultiplierFactorNumeric",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:MultiplierFactorNumeric"
+ },
+ "BT-144": {
+  "de": "Grund des Positionszuschlags",
+  "en": "Invoice line charge reason",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:Reason",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReason",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReason"
+ },
+ "BT-145": {
+  "de": "Code für den Grund des Positionszuschlags",
+  "en": "Invoice line charge reason code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeAllowanceCharge[ram:ChargeIndicator/udt:Indicator='true']/ram:ReasonCode",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReasonCode",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReasonCode"
+ },
+ "BT-146": {
+  "de": "Nettopreis (nach Preisnachlass, ohne Umsatzsteuer)",
+  "en": "Item net price (after price discount, without VAT)",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:ChargeAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Price/cbc:PriceAmount"
+ },
+ "BT-147": {
+  "de": "Preisnachlass",
+  "en": "Item price discount",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:GrossPriceProductTradePrice/ram:AppliedTradeAllowanceCharge/ram:ActualAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:Amount"
+ },
+ "BT-148": {
+  "de": "Bruttopreis (vor Preisnachlass, ohne Umsatzsteuer)",
+  "en": "Item gross price (before price discount, without VAT)",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:GrossPriceProductTradePrice/ram:ChargeAmount",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount"
+ },
+ "BT-149": {
+  "de": "Basismenge zum Preis",
+  "en": "Item price base quantity",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/*[self::ram:NetPriceProductTradePrice or self::ram:GrossPriceProductTradePrice]/ram:BasisQuantity",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Price/cbc:BaseQuantity"
+ },
+ "BT-150": {
+  "de": "Einheit der Basismenge",
+  "en": "Item price base quantity unit of measure",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/*[self::ram:NetPriceProductTradePrice or self::ram:GrossPriceProductTradePrice]/ram:BasisQuantity/@unitCode",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:BaseQuantity/@unitCode",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Price/cbc:BaseQuantity/@unitCode"
+ },
+ "BT-151": {
+  "de": "Umsatzsteuerkategorie der Position",
+  "en": "Invoiced item VAT category code",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+ },
+ "BT-152": {
+  "de": "Umsatzsteuersatz der Position",
+  "en": "Invoiced item VAT rate",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:RateApplicablePercent",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent"
+ },
+ "BT-153": {
+  "de": "Artikelname",
+  "en": "Item name",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:Name",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cbc:Name",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cbc:Name"
+ },
+ "BT-157": {
+  "de": "Kennung des Artikels nach registriertem Schema (z. B. GTIN)",
+  "en": "Item standard identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:GlobalID",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:StandardItemIdentification/cbc:ID",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:StandardItemIdentification/cbc:ID"
+ },
+ "BT-158": {
+  "de": "Artikelklassifizierung",
+  "en": "Item classification identifier",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:DesignatedProductClassification/ram:ClassCode",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode"
+ },
+ "BT-159": {
+  "de": "Herkunftsland des Artikels",
+  "en": "Item country of origin",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:OriginTradeCountry/ram:ID",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:OriginCountry/cbc:IdentificationCode"
+ },
+ "BT-160": {
+  "de": "Name des Artikelattributs",
+  "en": "Item attribute name",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic/ram:Description",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Name",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Name"
+ },
+ "BT-161": {
+  "de": "Wert des Artikelattributs",
+  "en": "Item attribute value",
+  "cii": "/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedTradeProduct/ram:ApplicableProductCharacteristic/ram:Value",
+  "ubl": "/ubl:Invoice/cac:InvoiceLine/cac:Item/cac:AdditionalItemProperty/cbc:Value",
+  "ublCreditNote": "/cn:CreditNote/cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Value"
+ },
+ "BT-DEX-001": {
+  "de": "Art der Zahlung des Dritten",
+  "en": "Third party payment type",
+  "cii": null,
+  "ubl": "/ubl:Invoice/cac:PrepaidPayment/cbc:ID",
+  "ublCreditNote": null
+ },
+ "BT-DEX-002": {
+  "de": "Betrag der Zahlung des Dritten",
+  "en": "Third party payment amount",
+  "cii": null,
+  "ubl": "/ubl:Invoice/cac:PrepaidPayment/cbc:PaidAmount",
+  "ublCreditNote": null
+ },
+ "BT-DEX-003": {
+  "de": "Beschreibung der Zahlung des Dritten",
+  "en": "Third party payment description",
+  "cii": null,
+  "ubl": "/ubl:Invoice/cac:PrepaidPayment/cbc:InstructionID",
+  "ublCreditNote": null
+ }
+}
