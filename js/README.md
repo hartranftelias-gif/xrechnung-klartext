@@ -19,7 +19,7 @@ npm pack                                              # im Ordner xrechnung-klar
 npm install /pfad/zu/xrechnung-klartext-0.2.0.tgz     # im eigenen Projekt
 ```
 
-Voraussetzung: Node.js 18 oder neuer. Keine weiteren Pakete. Im Browser geht es über ein Bündelprogramm wie Vite, webpack oder esbuild, die fertige Datei wird dabei etwa 500 KB größer (komprimiert 70 KB).
+Voraussetzung: Node.js 18 oder neuer. Keine weiteren Pakete. Im Browser geht es über ein Bündelprogramm wie Vite, webpack oder esbuild, die fertige Datei wird dabei etwa 540 KB größer (komprimiert 75 KB).
 
 ## Benutzen
 

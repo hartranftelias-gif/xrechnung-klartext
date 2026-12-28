@@ -244,3 +244,9 @@ test('riesige bösartige Aufbaufehler bleiben schnell und richtig', () => {
   const many = Array.from({ length: 200000 }, (_, i) => `cvc-complex-type.4: element 'a${i}'`).join('\n');
   assert.equal(affected(translate(many).messages[0], 'Betroffen'), '„a0“, „a1“, „a2“, „a3“, „a4“, „a5“, „a6“, „a7“, „a8“, „a9“ und weitere');
 });
+
+test('viele verschiedene erfundene Codes passen in den Speicher', () => {
+  const letter = (n) => String.fromCharCode(97 + Math.floor(n) % 26);
+  const codes = Array.from({ length: 170000 }, (_, i) => `cvc-${letter(i)}${letter(i / 26)}${letter(i / 676)}.${Math.floor(i / 17576)}`);
+  assert.deepEqual(translate(codes.join(' ')).messages.map((m) => m.code), codes);
+});

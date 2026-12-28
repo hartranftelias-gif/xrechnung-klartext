@@ -204,7 +204,7 @@ A language other than `de` or `en` throws an `InvalidArgumentException`.
 
 - The report is only read. There is no XML parser and there are no entities, and nothing in the report can trigger access to files or the network.
 - Only codes get from the report into the output and, for structure errors, the names of the affected elements and attributes, at most ten places per error. Codes and names consist only of the letters A to Z, digits, dots, hyphens and underscores, names also of a colon. An invoice can smuggle wrong codes and names into the report, but no HTML. Still escape every output with `esc_html()` or `htmlspecialchars()`: Texts and XPaths contain quotation marks.
-- The effort grows evenly with the size of the report, and memory use stays small. Still limit the size of uploaded files.
+- The effort grows evenly with the size of the report, and memory use stays small for real reports. Still limit the size of uploaded files.
 
 ## Limits
 

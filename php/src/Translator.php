@@ -152,10 +152,12 @@ final class Translator
                 $isNext = substr($rest, -1) === ';';
             }
         }
-        $messages = [];
-        foreach ($entries as $entry) {
-            $messages[] = self::message($entry, self::explanation($entry['rule']), $language);
+        // Jeder Eintrag wird sofort durch seine Meldung ersetzt, sonst läge bei vielen Codes alles doppelt im Speicher.
+        foreach ($entries as &$entry) {
+            $entry = self::message($entry, self::explanation($entry['rule']), $language);
         }
+        unset($entry);
+        $messages = array_values($entries);
         $why = $messages === [] && $reason !== '' ? self::$data['reasons'][$reason] : null;
         return [
             'format' => $format,

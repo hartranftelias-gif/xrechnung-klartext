@@ -20,7 +20,7 @@ npm pack                                              # in the folder xrechnung-
 npm install /path/to/xrechnung-klartext-0.2.0.tgz     # in your own project
 ```
 
-Requirement: Node.js 18 or later. No other packages. In the browser, use a bundler such as Vite, webpack or esbuild; the finished file grows by about 500 KB (70 KB compressed).
+Requirement: Node.js 18 or later. No other packages. In the browser, use a bundler such as Vite, webpack or esbuild; the finished file grows by about 540 KB (75 KB compressed).
 
 ## Usage
 

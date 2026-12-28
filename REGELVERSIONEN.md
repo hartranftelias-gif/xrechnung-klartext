@@ -116,7 +116,7 @@ Version 2.0 prüft nach einem Schemafehler weiter und nennt diese Codes neben `s
 
 ## Aufbaufehler
 
-Bevor ein Prüfprogramm die Regeln anwendet, prüft es, ob die Datei gültiges XML ist und zum XML-Schema passt. Die Codes `cvc-…` dafür kommen nicht von der KoSIT, sondern aus Java. Jede Erklärung ist mit absichtlich kaputten Rechnungen belegt: Der KoSIT-Validator 1.6.3 mit der Konfiguration vom 31.08.2026 meldet dort diesen Code und bei der unveränderten Rechnung keinen Aufbaufehler. Version 1.5.0 und die Vorschau 2.0.0-tp2 kommen zum selben Ergebnis.
+Bevor ein Prüfprogramm die Regeln anwendet, prüft es, ob die Datei gültiges XML ist und zum XML-Schema passt. Die Codes `cvc-…` dafür kommen nicht von der KoSIT, sondern aus Java. „Belegt“ heißt: Bei einer absichtlich kaputten Rechnung meldet der KoSIT-Validator 1.6.3 mit der Konfiguration vom 31.08.2026 diesen Code und bei derselben Rechnung ohne den Fehler keinen Aufbaufehler. Version 1.5.0 und die Vorschau 2.0.0-tp2 kommen zum selben Ergebnis.
 
 | Code | Erklärung | CII | UBL |
 |---|---|---|---|

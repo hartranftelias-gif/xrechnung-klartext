@@ -203,7 +203,7 @@ Eine andere Sprache als `de` oder `en` löst eine `InvalidArgumentException` aus
 
 - Der Bericht wird nur gelesen. Es gibt keinen XML-Parser und keine Entitäten, und nichts im Bericht kann einen Datei- oder Netzzugriff auslösen.
 - Aus dem Bericht gelangen nur Codes in die Ausgabe und bei Aufbaufehlern die Namen der betroffenen Elemente und Attribute, höchstens zehn Stellen je Fehler. Codes und Namen bestehen nur aus Buchstaben von A bis Z, Ziffern, Punkt, Binde- und Unterstrich, Namen auch aus einem Doppelpunkt. Eine Rechnung kann falsche Codes und Namen in den Bericht schmuggeln, aber kein HTML. Trotzdem jede Ausgabe mit `esc_html()` oder `htmlspecialchars()` maskieren: Texte und XPaths enthalten Anführungszeichen.
-- Der Aufwand wächst gleichmäßig mit der Größe des Berichts, der Speicherbedarf bleibt klein. Die Größe hochgeladener Dateien trotzdem begrenzen.
+- Der Aufwand wächst gleichmäßig mit der Größe des Berichts, der Speicherbedarf bleibt bei echten Berichten klein. Die Größe hochgeladener Dateien trotzdem begrenzen.
 
 ## Grenzen
 

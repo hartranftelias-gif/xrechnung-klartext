@@ -2,7 +2,8 @@
 
 /*
  * Tests ohne PHPUnit, damit sie überall laufen: php tests/run.php
- * Die Testfälle in ../../tests/ gelten auch für das JavaScript-Paket.
+ * Die Testfälle in ../../tests/faelle.json gelten auch für das JavaScript-Paket.
+ * Ebenso die Fälle zu Aufbaufehlern in aufbau.json und aufbau-gross.json.
  */
 
 declare(strict_types=1);
@@ -306,6 +307,17 @@ test('riesige bösartige Aufbaufehler bleiben schnell und richtig', static funct
         $many .= "cvc-complex-type.4: element 'a$i'\n";
     }
     same($affected(Translator::translate($many)['messages'][0], 'Betroffen'), '„a0“, „a1“, „a2“, „a3“, „a4“, „a5“, „a6“, „a7“, „a8“, „a9“ und weitere');
+});
+
+// Reicht das Speicherlimit von oben nicht, bricht PHP hier ab.
+test('viele verschiedene erfundene Codes passen in den Speicher', static function (): void {
+    $codes = [];
+    for ($i = 0; $i < 170000; $i++) {
+        $codes[] = 'cvc-' . chr(97 + $i % 26) . chr(97 + intdiv($i, 26) % 26) . chr(97 + intdiv($i, 676) % 26) . '.' . intdiv($i, 17576);
+    }
+    $text = implode(' ', $codes);
+    unset($codes);
+    same(count(Translator::translate($text)['messages']), 170000);
 });
 
 echo "$count Tests, $failed fehlgeschlagen (PHP ", PHP_VERSION, ")\n";
