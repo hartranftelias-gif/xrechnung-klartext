@@ -16,7 +16,7 @@ if (!class_exists(Translator::class, false)) :
  * keine Netz- oder Dateizugriffe. Ausgewertet werden nur ASCII-Zeichen, deshalb
  * spielt die Zeichenkodierung des Berichts keine Rolle.
  *
- * xrechnung-klartext 0.1.0. Copyright 2026 die Autoren von xrechnung-klartext. Licensed under the EUPL-1.2, siehe LICENSE und LIZENZEN.md.
+ * xrechnung-klartext 0.2.0. Copyright 2026 die Autoren von xrechnung-klartext. Licensed under the EUPL-1.2, siehe LICENSE und LIZENZEN.md.
  */
 final class Translator
 {
@@ -30,11 +30,17 @@ final class Translator
     ];
 
     private const CODE = '(?:PEPPOL-[A-Z0-9]{1,12}-[A-Z]{1,3}\d{1,4}(?:-\d)?|BR(?:-[A-Z]{1,6}){0,2}-\d{1,3}(?:-[a-z])?|(?:CII|UBL)-[A-Z]{2}-\d{1,4}|[A-Z]{2}-R-\d{3}(?:-\d)?)';
+    // Verstöße gegen das XML-Schema: Java nennt sie cvc-…, der KoSIT-Validator ab 2.0 schema-violation.
+    private const SCHEMA_CODE = 'cvc-(?:(?:[A-Za-z]{1,30}-){1,3}valid|(?:[A-Za-z]{1,30}-){0,3}[A-Za-z]{1,30}(?=\.\d))(?:\.(?:\d{1,2}|[a-z])){0,9}|schema-violation';
     // Der KoSIT-Validator kürzt Meldungen auf dem Bildschirm mit "...|", auch mitten im Code. So ein Code zählt nicht.
-    private const CODE_IN_TEXT = '/(?:^|[^A-Za-z0-9_])(' . self::CODE . ')(?![A-Za-z0-9_]|-\d|(?:-[a-z]?)?\.{3}\|)/';
+    private const CODE_IN_TEXT = '/(?:^|[^A-Za-z0-9_])(?:(' . self::CODE . ')(?![A-Za-z0-9_]|-\d|(?:-[a-z]?)?\.{3}\|)'
+        . '|(' . self::SCHEMA_CODE . ')(?![A-Za-z0-9_]|\.[A-Za-z0-9]|[.-]?\.{3}\|))/';
     private const CODE_AT_START = '/^[ \t\r\n]*\[(' . self::CODE . ')\]/';
     private const CODE_ONLY = '/^' . self::CODE . '$/D';
     private const VALID_ID = '/^[A-Za-z][A-Za-z0-9._-]{0,99}$/D';
+    // Mit Java auf Französisch steht hinter dem Code ein Leerzeichen.
+    private const SCHEMA_ID = '/^(cvc-[A-Za-z0-9._-]{1,96}) ?$/D';
+    private const SCHEMA_AT_START = '/^[ \t\r\n]*+(cvc-[A-Za-z0-9._-]{1,96}) ?:/';
     // Farben im Terminal: Steuerzeichen, die auch mitten im Code stehen können.
     private const COLORS = '/\x1b\[[0-9;]*+[A-Za-z]/';
     // Zeilenumbruch in dieser Tabelle, ebenfalls mitten im Code: Spalte 1 geht weiter, die Spalten 2 bis 4 sind leer.
@@ -52,6 +58,24 @@ final class Translator
     private const BEFORE_END = '/^[ \t\r\n]*+\/?$/D';
     private const SPACE_ONLY = '/^[ \t\r\n]*+$/D';
     private const ATTRIBUTES = ['id=', 'flag=', 'code=', 'level=', 'severity=', 'valid=', 'class=', 'name='];
+    // CVR: Prüfschritte vor den Regeln und der Befund, der daraus zählt.
+    private const EARLY_FINDINGS = ['parse-document' => 'not-wellformed', 'detect-scenarios' => 'no-scenario-matched'];
+
+    // Meldung hinter einem cvc-Code: der Rest der Zeile oder im HTML-Bericht die übernächste Zelle.
+    private const MESSAGE_IN_TEXT = '/^(?: ?: ([^\r\n]*+)|<\/td>[ \t\r\n]*+<td[^>]*+>[^<]*+<\/td>[ \t\r\n]*+<td[^>]*+>([^<]*+))/';
+    // Namen in den deutschen und englischen Meldungen von Java. Der Bericht ist fremde Eingabe: Es zählen nur einfache Namen.
+    // Nicht mit [Ee] beginnen: Ist pcre.jit aus, sucht PCRE sonst vor jedem Treffer den ganzen Rest nach der anderen Schreibweise ab.
+    private const XML_NAME = '(?:[A-Za-z_][A-Za-z0-9_.-]{0,99}:)?[A-Za-z_][A-Za-z0-9_.-]{0,99}';
+    private const ELEMENT = '/(?<=[Ee])lements? ([\'"])(?:\{"[^"]*+":)?(' . self::XML_NAME . ')\}?\1'
+        . '(?:(?:\. One of | is not complete\. One of | gefunden\. | ist nicht vollst[^ -~]++ndig\. )'
+        . '[\'"]\{([ -&(-z|~]{1,20000}+)\}[\'"] (?:is expected|wird erwartet))?/';
+    private const EXPECTED = '/^(?:"[^"]*+":)?(' . self::XML_NAME . ')$/D';
+    private const ATTRIBUTE = '/(?<=[Aa])ttribut(?:e|s)?,? ([\'"])(?:http:\/\/www\.w3\.org\/2001\/XMLSchema-instance,)?(' . self::XML_NAME . ')\1/';
+    private const ABOUT_ATTRIBUTE = '/^cvc-(?:attribute|complex-type\.[345]|type\.3\.1\.1|elt\.(?:3\.1|4\.1))/';
+    // Ein falscher Wert steht als Paar im Bericht: erst, was am Wert nicht stimmt, direkt danach der Name des Elements.
+    private const ABOUT_VALUE = '/^cvc-[A-Za-z]+-valid/';
+    private const NAMES_VALUE = '/^cvc-(?:complex-type\.2\.2|type\.3\.1\.3|attribute\.3|elt\.4\.1)$/D';
+    private const MAX_PLACES = 10;
 
     /** @var array<string, mixed>|null Inhalt von fehlercodes.json */
     private static $data = null;
@@ -67,7 +91,7 @@ final class Translator
     /**
      * @param string $report Prüfbericht als SVRL-XML, KoSIT-Bericht oder Text
      * @param string $language Sprache der Ausgabe: 'de' oder 'en'
-     * @return array{format: string, messages: list<array<string, mixed>>}
+     * @return array{format: string, messages: list<array<string, mixed>>, reason: array<string, mixed>|null}
      */
     public static function translate(string $report, string $language = 'de'): array
     {
@@ -80,34 +104,64 @@ final class Translator
         $hasGap = strpos(rtrim($report, "\0"), "\0\0\0\0\0\0") !== false;
         $text = str_replace("\0", '', $report);
 
-        $levels = []; // Code => höchste Stufe, in der Reihenfolge des Berichts
-        $add = static function (string $code, string $level) use (&$levels): void {
-            if (!isset($levels[$code]) || self::RANK[$level] > self::RANK[$levels[$code]]) {
-                $levels[$code] = $level;
+        // Ein Eintrag je Code, bei Aufbaufehlern je verletzter Regel, in der Reihenfolge des Berichts. Es gilt die höchste Stufe.
+        $entries = [];
+        $valueError = ''; // Aufbaufehler, dessen Element erst die nächste Meldung nennt
+        $add = static function (string $code, string $rule, string $level, string $text, bool $isNext) use (&$entries, &$valueError, $language): void {
+            $key = "$code $rule";
+            if (!isset($entries[$key])) {
+                $entries[$key] = ['code' => $code, 'rule' => $rule, 'level' => $level, 'places' => []];
             }
+            if (self::RANK[$level] > self::RANK[$entries[$key]['level']]) {
+                $entries[$key]['level'] = $level;
+            }
+            $isValue = preg_match(self::ABOUT_VALUE, $rule) === 1;
+            $place = strpos($rule, 'cvc-') === 0 && !$isValue ? self::placeOf($rule, $text, self::$data['places'][$language]) : '';
+            foreach ([$key, $isNext && preg_match(self::NAMES_VALUE, $rule) === 1 ? $valueError : ''] as $k) {
+                if ($k !== '' && $place !== '' && count($entries[$k]['places']) <= self::MAX_PLACES) {
+                    $entries[$k]['places'][$place] = $place;
+                }
+            }
+            $valueError = $isValue ? $key : '';
         };
 
-        $format = self::readReport($text, static function (array $found) use ($add): void {
+        $reason = ''; // Warum es keine Meldungen gibt
+        $format = self::readReport($text, static function (array $found) use ($add, &$reason): void {
+            if ($found['isReason']) {
+                $reason = $found['id'];
+                return;
+            }
             $code = self::codeOf($found);
-            $add($code, self::FLAGS[$found['flag']] ?? self::officialLevel($code));
+            $rule = self::ruleOf($code, $found);
+            $add($code, $rule, self::FLAGS[$found['flag']] ?? self::officialLevel($rule), $found['text'], true);
         });
         if ($hasGap && $format === 'svrl') {
             $format = 'svrl-incomplete';
         }
         if ($format === 'text') {
+            $reason = 'no-code-found';
             $text = (string) preg_replace([self::COLORS, self::TABLE_BREAK], '', $text);
-            $pos = 0;
-            while (preg_match(self::CODE_IN_TEXT, $text, $m, PREG_OFFSET_CAPTURE, $pos) === 1) {
-                $code = self::normalize($m[1][0]);
-                $add($code, self::officialLevel($code));
-                $pos = $m[1][1] + strlen($m[1][0]);
+            $isNext = false; // Der KoSIT-Validator trennt die Meldungen einer Rechnung auf dem Bildschirm mit ";".
+            $next = self::codeInText($text, 0);
+            while ($next !== null) {
+                ['code' => $code, 'isSchema' => $isSchema, 'end' => $end] = $next;
+                $next = self::codeInText($text, $end);
+                $rest = $isSchema ? (string) substr($text, $end, ($next === null ? strlen($text) : $next['start']) - $end) : '';
+                preg_match(self::MESSAGE_IN_TEXT, $rest, $m);
+                $add($code, $code, self::officialLevel($code), $m[2] ?? $m[1] ?? '', $isNext);
+                $isNext = substr($rest, -1) === ';';
             }
         }
         $messages = [];
-        foreach ($levels as $code => $level) {
-            $messages[] = self::message((string) $code, $level, $language);
+        foreach ($entries as $entry) {
+            $messages[] = self::message($entry, self::explanation($entry['rule']), $language);
         }
-        return ['format' => $format, 'messages' => $messages];
+        $why = $messages === [] && $reason !== '' ? self::$data['reasons'][$reason] : null;
+        return [
+            'format' => $format,
+            'messages' => $messages,
+            'reason' => $why === null ? null : self::message(['code' => $reason, 'rule' => $reason, 'level' => $why['level'], 'places' => []], $why, $language),
+        ];
     }
 
     private static function load(): void
@@ -134,9 +188,34 @@ final class Translator
         return isset(self::$data['codes'][$code]) ? $code : (self::$spellings[self::withoutZeros($code)] ?? $code);
     }
 
-    private static function officialLevel(string $code): string
+    /**
+     * Erklärung einer Regel oder null. Für die übrigen cvc-Codes gilt die allgemeine.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function explanation(string $rule): ?array
     {
-        return self::$data['codes'][$code]['level'] ?? 'unknown';
+        return self::$data['codes'][$rule] ?? (strpos($rule, 'cvc-') === 0 ? self::$data['codes']['schema-violation'] : null);
+    }
+
+    private static function officialLevel(string $rule): string
+    {
+        return self::explanation($rule)['level'] ?? 'unknown';
+    }
+
+    /**
+     * Nächster Code im Text ab der Position $from oder null.
+     *
+     * @return array{code: string, isSchema: bool, start: int, end: int}|null
+     */
+    private static function codeInText(string $text, int $from): ?array
+    {
+        if (preg_match(self::CODE_IN_TEXT, $text, $m, PREG_OFFSET_CAPTURE, $from) !== 1) {
+            return null;
+        }
+        $isSchema = isset($m[2]);
+        [$code, $start] = $isSchema ? $m[2] : $m[1];
+        return ['code' => $isSchema ? $code : self::normalize($code), 'isSchema' => $isSchema, 'start' => $start, 'end' => $start + strlen($code)];
     }
 
     /**
@@ -147,6 +226,9 @@ final class Translator
      */
     private static function codeOf(array $found): string
     {
+        if (preg_match(self::SCHEMA_ID, $found['id'], $m) === 1) {
+            return $m[1];
+        }
         $code = preg_match(self::VALID_ID, $found['id']) === 1 ? self::normalize($found['id']) : '';
         if (preg_match(self::CODE_ONLY, $code) === 1) {
             return $code;
@@ -154,38 +236,116 @@ final class Translator
         return preg_match(self::CODE_AT_START, $found['text'], $m) === 1 ? self::normalize($m[1]) : $code;
     }
 
-    /** @return array<string, mixed> */
-    private static function message(string $code, string $level, string $language): array
+    /**
+     * Verletzte Regel. Manche Codes sagen nur "Aufbaufehler", die Regel steht dann im Text oder im Prüfschritt.
+     *
+     * @param array{text: string, step: string} $found
+     */
+    private static function ruleOf(string $code, array $found): string
     {
-        $rule = self::$data['codes'][$code] ?? null;
-        if ($rule === null) {
+        if ($code === 'schema-violation') {
+            return preg_match(self::SCHEMA_AT_START, $found['text'], $m) === 1 ? $m[1] : $code;
+        }
+        if ($code === 'generic-error' && strpos($found['step'], 'val-xml') === 0) {
+            return 'not-wellformed';
+        }
+        if ($code === 'generic-error' && strpos($found['step'], 'val-xsd') === 0) {
+            return 'schema-violation';
+        }
+        return $code;
+    }
+
+    /**
+     * Betroffene Stelle aus einer Schema-Meldung, z. B. „cbc:ID“ (Attribut „schemeID“), oder ''.
+     *
+     * @param array<string, string> $words
+     */
+    private static function placeOf(string $rule, string $text, array $words): string
+    {
+        $quote = static function (string $name) use ($words): string {
+            return $words['open'] . $name . $words['close'];
+        };
+        $plain = (string) preg_replace('/[ \t\r\n]++/', ' ', $text);
+        $element = self::onlyName(self::ELEMENT, $plain);
+        if ($element === null) {
+            return '';
+        }
+        $place = $quote($element[2][0]);
+        $attribute = preg_match(self::ABOUT_ATTRIBUTE, $rule) === 1 ? self::onlyName(self::ATTRIBUTE, $plain) : null;
+        if ($attribute !== null) {
+            return "$place ({$words['attribute']} {$quote($attribute[2][0])})";
+        }
+        $list = [];
+        foreach (explode(', ', $element[3][0] ?? '') as $x) {
+            if (preg_match(self::EXPECTED, $x, $m) !== 1) {
+                return $place;
+            }
+            $list[] = $quote($m[1]);
+        }
+        $last = array_pop($list);
+        if (count($list) > 5) {
+            array_splice($list, 5, count($list), '…');
+        }
+        return "$place ({$words['expected']} " . ($list === [] ? '' : implode(', ', $list) . " {$words['or']} ") . "$last)";
+    }
+
+    /**
+     * Erster Treffer, wenn alle Treffer denselben Namen nennen, sonst null.
+     *
+     * @return array<int, array{string, int}>|null
+     */
+    private static function onlyName(string $pattern, string $text): ?array
+    {
+        $first = null;
+        $pos = 0;
+        while (preg_match($pattern, $text, $m, PREG_OFFSET_CAPTURE, $pos) === 1) {
+            if ($first !== null && $m[2][0] !== $first[2][0]) {
+                return null;
+            }
+            $first = $first ?? $m;
+            $pos = $m[0][1] + strlen($m[0][0]);
+        }
+        return $first;
+    }
+
+    /**
+     * @param array{code: string, rule: string, level: string, places: array<string, string>} $entry
+     * @param array<string, mixed>|null $info
+     * @return array<string, mixed>
+     */
+    private static function message(array $entry, ?array $info, string $language): array
+    {
+        if ($info === null) {
             $text = self::$data['unknown'][$language];
-        } elseif ($rule['status'] === 'technical') {
+        } elseif ($info['status'] === 'technical') {
             $text = self::$data['technical'][$language];
         } else {
-            $text = $rule[$language];
+            $text = $info[$language];
         }
+        $words = self::$data['places'][$language];
+        $affected = implode(', ', array_slice($entry['places'], 0, self::MAX_PLACES)) . (count($entry['places']) > self::MAX_PLACES ? " {$words['more']}" : '');
         $fields = [];
-        foreach ($rule['fields'] ?? [] as $id) {
+        foreach ($info['fields'] ?? [] as $id) {
             $f = self::$data['fields'][$id];
             $fields[] = ['id' => $id, 'name' => $f[$language], 'cii' => $f['cii'], 'ubl' => $f['ubl'], 'ublCreditNote' => $f['ublCreditNote']];
         }
         return [
-            'code' => $code,
-            'status' => $rule['status'] ?? 'unknown',
-            'level' => $level,
-            'levelText' => self::$data['levels'][$language][$level],
-            'missing' => $text['missing'],
+            'code' => $entry['code'],
+            'status' => $info['status'] ?? 'unknown',
+            'level' => $entry['level'],
+            'levelText' => self::$data['levels'][$language][$entry['level']],
+            'missing' => $affected === '' ? $text['missing'] : "{$text['missing']} {$words['affected']} $affected.",
             'fix' => $text['fix'],
             'fields' => $fields,
-            'original' => $rule['original'] ?? null,
+            'original' => ($info['status'] ?? '') === 'schema' ? $entry['rule'] : ($info['original'] ?? null),
         ];
     }
 
     /**
      * Sucht die Meldungen in einem SVRL-Bericht und übergibt jede an $found. Ebenso im
      * Bericht des KoSIT-Validators, der die SVRL-Meldungen als <message> übernimmt,
-     * ab Fassung 2.0 (CVR) als <detection>.
+     * ab Fassung 2.0 (CVR) als <detection>. Passt kein Szenario zur Rechnung, ist das
+     * keine Meldung, sondern der Grund, warum es keine gibt (isReason).
      * Liest nur Tags, Attribute und Text; Kommentare, Verarbeitungsanweisungen und
      * Deklarationen (DOCTYPE, ENTITY …) werden übersprungen.
      *
@@ -208,9 +368,9 @@ final class Translator
         $current = null; // offene Meldung oder Einstellung
         // KoSIT vor 2.0: Code => Stufe. Der Validator stuft damit für sein Urteil um, in den Meldungen steht noch die alte Stufe.
         $customLevels = [];
-        $isMessage = static function (string $name) use (&$isKosit, &$isCvr, &$step): bool {
+        $isMessage = static function (string $name) use (&$isKosit, &$isCvr): bool {
             return $isCvr
-                ? $name === 'detection' && $step === 'apply-rules'
+                ? $name === 'detection'
                 : $name === 'failed-assert' || $name === 'successful-report' || ($isKosit && ($name === 'message' || $name === 'customLevel'));
         };
         $finish = static function () use (&$current, &$customLevels, $found): void {
@@ -246,8 +406,13 @@ final class Translator
             } elseif (self::startsWith($xml, '</', $lt)) {
                 $end = self::after($xml, '>', $lt + 2);
                 $fullName = self::nameAt($xml, $lt + 2);
-                if ($isMessage(self::withoutPrefix($fullName))) {
+                $name = self::withoutPrefix($fullName);
+                // CVR: Hinter der Meldung steht noch der Fehlerbericht von Java.
+                if ($isMessage($name) || ($isCvr && $name === 'message')) {
                     $finish();
+                }
+                if (!$isCvr && $name === 'noScenarioMatched') {
+                    $found(['id' => 'no-scenario-matched', 'isReason' => true]);
                 }
                 $depth--;
                 if ($depth < 0 || ($depth < self::MAX_DEPTH && $names[$depth] !== $fullName)) {
@@ -303,14 +468,16 @@ final class Translator
                         $completed = true;
                     }
                 }
-                if ($isMessage($name) && (!$isCvr || ($parents === $top + 2 && ($tag['code='] ?? '') !== ''))) {
+                $code = $tag['code='] ?? '';
+                if ($isMessage($name) && (!$isCvr || ($parents === $top + 2 && $code !== '' && ($step === 'apply-rules' || $code === (self::EARLY_FINDINGS[$step] ?? null))))) {
                     $finish();
                     $isSetting = $name === 'customLevel';
                     if (!$isSetting) {
                         $any = true;
                     }
                     [$id, $flag] = ['message' => ['code=', 'level='], 'customLevel' => ['', 'level='], 'detection' => ['code=', 'severity=']][$name] ?? ['id=', 'flag='];
-                    $current = ['id' => $tag[$id] ?? '', 'flag' => $tag[$flag] ?? '', 'text' => '', 'isSetting' => $isSetting];
+                    $isReason = $isCvr && $step === 'detect-scenarios';
+                    $current = ['id' => $tag[$id] ?? '', 'flag' => $tag[$flag] ?? '', 'step' => $tag['id='] ?? '', 'text' => '', 'isSetting' => $isSetting, 'isReason' => $isReason];
                     if ($closed) {
                         $finish();
                     }

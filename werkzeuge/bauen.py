@@ -3,8 +3,9 @@
 
 Aufruf: python3 -I werkzeuge/bauen.py [--pruefen]
 Quellen in daten/: regeln.json (amtliche Texte), felder.json (Pfade),
-erklaerungen.json (eigene Texte), allgemein.json (allgemeine Hinweise),
-nachweise.json (Codes, die durch Testrechnungen belegt sind).
+erklaerungen.json (eigene Texte), aufbaufehler.json (eigene Texte zu Codes des
+XML-Schemas und zu Rechnungen, die nicht geprüft wurden), allgemein.json (allgemeine
+Hinweise), nachweise.json (Codes, die durch Testrechnungen belegt sind).
 --pruefen schreibt nichts und meldet, ob die Dateien aktuell sind.
 In jeder Anleitung müssen der Hinweis „Testversion …“ und der Stand der Regeln stehen.
 """
@@ -49,9 +50,19 @@ def pruefe_text(code, text):
         sys.exit(f"{code}: feste Aussage zur Stufe: {text}")
 
 
+def erklaerung(code, x, sprachen):
+    """Die geprüften Texte einer Erklärung je Sprache"""
+    for s in sprachen:
+        if not x[s]["missing"] or not x[s]["fix"]:
+            sys.exit(f"{code}: Erklärung unvollständig ({s})")
+        for t in [x[s]["missing"], *x[s]["fix"]]:
+            pruefe_text(code, t)
+    return {s: x[s] for s in sprachen}
+
+
 def main():
-    regeln, felder, erkl, allg, nachweise = (
-        lesen(n) for n in ("regeln.json", "felder.json", "erklaerungen.json", "allgemein.json", "nachweise.json"))
+    regeln, felder, erkl, aufbau, allg, nachweise = (lesen(n) for n in (
+        "regeln.json", "felder.json", "erklaerungen.json", "aufbaufehler.json", "allgemein.json", "nachweise.json"))
     unbekannt = set(erkl) - set(regeln["regeln"])
     if unbekannt:
         sys.exit(f"Erklärung ohne amtliche Regel: {sorted(unbekannt)}")
@@ -66,13 +77,7 @@ def main():
             # belegt: Jede Syntax hat eine Testrechnung, und in mindestens einer schlägt die Regel an
             nachweis = nachweise.get(code, {})
             belegt = set(r["stufe"]) <= set(nachweis) and any("nie" not in n for n in nachweis.values())
-            e.update(status="verified" if belegt else "unverified", fields=x["fields"])
-            for s in sprachen:
-                if not x[s]["missing"] or not x[s]["fix"]:
-                    sys.exit(f"{code}: Erklärung unvollständig ({s})")
-                for t in [x[s]["missing"], *x[s]["fix"]]:
-                    pruefe_text(code, t)
-                e[s] = x[s]
+            e.update(status="verified" if belegt else "unverified", fields=x["fields"], **erklaerung(code, x, sprachen))
             fehlend = set(x["fields"]) - set(felder)
             if fehlend:
                 sys.exit(f"{code}: unbekannte Felder {fehlend}")
@@ -81,11 +86,23 @@ def main():
             sys.exit(f"{code}: Erklärung fehlt (nur technische Regeln CII- und UBL- kommen ohne aus)")
         codes[code] = e
 
+    # Aufbaufehler: ein Text oder der Name des Codes, dessen Text gilt. Die letzten Schritte sind bei allen gleich.
+    for code, x in aufbau["codes"].items():
+        x = aufbau["codes"][x] if isinstance(x, str) else x
+        x = {s: {"missing": x[s]["missing"], "fix": x[s]["fix"] + aufbau["last_steps"][s]} for s in sprachen}
+        codes[code] = {"level": "error", "status": "schema", "original": code, "fields": [], **erklaerung(code, x, sprachen)}
+    gruende = {}
+    for name, x in aufbau["reasons"].items():
+        gruende[name] = {**{k: x[k] for k in ("level", "status", "original", "fields")}, **erklaerung(name, x, sprachen)}
+        benutzt |= set(x["fields"])
+
     teile = {
         "rulesets": regeln["fassungen"],
         "levels": allg["levels"],
         "technical": allg["technical"],
         "unknown": allg["unknown"],
+        "places": aufbau["places"],
+        "reasons": gruende,
     }
     zeilen = [f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in teile.items()]
     for name, inhalt in (("fields", {k: v for k, v in felder.items() if k in benutzt}), ("codes", codes)):

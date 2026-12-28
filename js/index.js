@@ -8,7 +8,7 @@
  * keine Netz- oder Dateizugriffe. Ausgewertet werden nur ASCII-Zeichen, deshalb
  * spielt die Zeichenkodierung des Berichts keine Rolle.
  *
- * xrechnung-klartext 0.1.0. Copyright 2026 die Autoren von xrechnung-klartext. Licensed under the EUPL-1.2, siehe LICENSE und LIZENZEN.md.
+ * xrechnung-klartext 0.2.0. Copyright 2026 die Autoren von xrechnung-klartext. Licensed under the EUPL-1.2, siehe LICENSE und LIZENZEN.md.
  */
 
 const data = require('./fehlercodes.json');
@@ -23,11 +23,17 @@ const FLAGS = new Map([
 ]);
 
 const CODE = '(?:PEPPOL-[A-Z0-9]{1,12}-[A-Z]{1,3}\\d{1,4}(?:-\\d)?|BR(?:-[A-Z]{1,6}){0,2}-\\d{1,3}(?:-[a-z])?|(?:CII|UBL)-[A-Z]{2}-\\d{1,4}|[A-Z]{2}-R-\\d{3}(?:-\\d)?)';
+// Verstöße gegen das XML-Schema: Java nennt sie cvc-…, der KoSIT-Validator ab 2.0 schema-violation.
+const SCHEMA_CODE = 'cvc-(?:(?:[A-Za-z]{1,30}-){1,3}valid|(?:[A-Za-z]{1,30}-){0,3}[A-Za-z]{1,30}(?=\\.\\d))(?:\\.(?:\\d{1,2}|[a-z])){0,9}|schema-violation';
 // Der KoSIT-Validator kürzt Meldungen auf dem Bildschirm mit "...|", auch mitten im Code. So ein Code zählt nicht.
-const CODE_IN_TEXT = new RegExp(`(?:^|[^A-Za-z0-9_])(${CODE})(?![A-Za-z0-9_]|-\\d|(?:-[a-z]?)?\\.{3}\\|)`, 'g');
+const CODE_IN_TEXT = new RegExp(`(?:^|[^A-Za-z0-9_])(?:(${CODE})(?![A-Za-z0-9_]|-\\d|(?:-[a-z]?)?\\.{3}\\|)`
+  + `|(${SCHEMA_CODE})(?![A-Za-z0-9_]|\\.[A-Za-z0-9]|[.-]?\\.{3}\\|))`, 'g');
 const CODE_AT_START = new RegExp(`^[ \\t\\r\\n]*\\[(${CODE})\\]`);
 const CODE_ONLY = new RegExp(`^${CODE}$`);
 const VALID_ID = /^[A-Za-z][A-Za-z0-9._-]{0,99}$/;
+// Mit Java auf Französisch steht hinter dem Code ein Leerzeichen.
+const SCHEMA_ID = /^(cvc-[A-Za-z0-9._-]{1,96}) ?$/;
+const SCHEMA_AT_START = /^[ \t\r\n]*(cvc-[A-Za-z0-9._-]{1,96}) ?:/;
 // Farben im Terminal: Steuerzeichen, die auch mitten im Code stehen können.
 const COLORS = /\x1b\[[0-9;]*[A-Za-z]/g;
 // Zeilenumbruch in dieser Tabelle, ebenfalls mitten im Code: Spalte 1 geht weiter, die Spalten 2 bis 4 sind leer.
@@ -45,6 +51,23 @@ const BEFORE_VALUE = /^[ \t\r\n]+[\w:.\-\x80-\uffff]+[ \t\r\n]*=[ \t\r\n]*$/;
 const BEFORE_END = /^[ \t\r\n]*\/?$/;
 const SPACE_ONLY = /^[ \t\r\n]*$/;
 const ATTRIBUTES = new Set(['id=', 'flag=', 'code=', 'level=', 'severity=', 'valid=', 'class=', 'name=']);
+// CVR: Prüfschritte vor den Regeln und der Befund, der daraus zählt.
+const EARLY_FINDINGS = new Map([['parse-document', 'not-wellformed'], ['detect-scenarios', 'no-scenario-matched']]);
+
+// Meldung hinter einem cvc-Code: der Rest der Zeile oder im HTML-Bericht die übernächste Zelle.
+const MESSAGE_IN_TEXT = /^(?: ?: ([^\r\n]*)|<\/td>[ \t\r\n]*<td[^>]*>[^<]*<\/td>[ \t\r\n]*<td[^>]*>([^<]*))/;
+// Namen in den deutschen und englischen Meldungen von Java. Der Bericht ist fremde Eingabe: Es zählen nur einfache Namen.
+const XML_NAME = '(?:[A-Za-z_][A-Za-z0-9_.-]{0,99}:)?[A-Za-z_][A-Za-z0-9_.-]{0,99}';
+const ELEMENT = new RegExp(`[Ee]lements? (['"])(?:\\{"[^"]*":)?(${XML_NAME})\\}?\\1`
+  + '(?:(?:\\. One of | is not complete\\. One of | gefunden\\. | ist nicht vollst[^ -~]+ndig\\. )'
+  + '[\'"]\\{([ -&(-z|~]{1,20000})\\}[\'"] (?:is expected|wird erwartet))?', 'g');
+const EXPECTED = new RegExp(`^(?:"[^"]*":)?(${XML_NAME})$`);
+const ATTRIBUTE = new RegExp(`[Aa]ttribut(?:e|s)?,? (['"])(?:http://www\\.w3\\.org/2001/XMLSchema-instance,)?(${XML_NAME})\\1`, 'g');
+const ABOUT_ATTRIBUTE = /^cvc-(?:attribute|complex-type\.[345]|type\.3\.1\.1|elt\.(?:3\.1|4\.1))/;
+// Ein falscher Wert steht als Paar im Bericht: erst, was am Wert nicht stimmt, direkt danach der Name des Elements.
+const ABOUT_VALUE = /^cvc-[A-Za-z]+-valid/;
+const NAMES_VALUE = /^cvc-(?:complex-type\.2\.2|type\.3\.1\.3|attribute\.3|elt\.4\.1)$/;
+const MAX_PLACES = 10;
 
 const RULES = new Map(Object.entries(data.codes));
 // Schreibweise ohne führende Nullen -> amtlicher Code. Die CEN schreibt z. B. im
@@ -58,7 +81,7 @@ for (const code of RULES.keys()) {
 /**
  * @param {string|Uint8Array} report Prüfbericht als SVRL-XML, KoSIT-Bericht oder Text
  * @param {{language?: 'de'|'en'}} [options] Sprache der Ausgabe, ohne Angabe Deutsch
- * @returns {{format: string, messages: object[]}}
+ * @returns {{format: string, messages: object[], reason: object|null}}
  */
 function translate(report, { language = 'de' } = {}) {
   if (!Object.keys(data.levels).includes(language)) throw new RangeError('language muss "de" oder "en" sein');
@@ -70,25 +93,49 @@ function translate(report, { language = 'de' } = {}) {
   const hasGap = /\0{6}[^\0]/.test(text);
   text = text.replace(/\0+/g, '');
 
-  const levels = new Map(); // Code -> höchste Stufe, in der Reihenfolge des Berichts
-  const add = (code, level) => {
-    if (!levels.has(code) || RANK[level] > RANK[levels.get(code)]) levels.set(code, level);
+  // Ein Eintrag je Code, bei Aufbaufehlern je verletzter Regel, in der Reihenfolge des Berichts. Es gilt die höchste Stufe.
+  const entries = new Map();
+  let valueError = null; // Aufbaufehler, dessen Element erst die nächste Meldung nennt
+  const add = (code, rule, level, text, isNext) => {
+    const key = `${code} ${rule}`;
+    if (!entries.has(key)) entries.set(key, { code, rule, level, places: new Set() });
+    const entry = entries.get(key);
+    if (RANK[level] > RANK[entry.level]) entry.level = level;
+    const place = rule.startsWith('cvc-') && !ABOUT_VALUE.test(rule) ? placeOf(rule, text, data.places[language]) : '';
+    for (const e of [entry, isNext && NAMES_VALUE.test(rule) ? valueError : null]) {
+      if (e && place && e.places.size <= MAX_PLACES) e.places.add(place);
+    }
+    valueError = ABOUT_VALUE.test(rule) ? entry : null;
   };
 
+  let reason = null; // Warum es keine Meldungen gibt
   let format = readReport(text, (found) => {
+    if (found.isReason) {
+      reason = found.id;
+      return;
+    }
     const code = codeOf(found);
-    add(code, FLAGS.get(found.flag) || officialLevel(code));
+    const rule = ruleOf(code, found);
+    add(code, rule, FLAGS.get(found.flag) || officialLevel(rule), found.text, true);
   });
   if (hasGap && format === 'svrl') format = 'svrl-incomplete';
   if (format === 'text') {
+    reason = 'no-code-found';
     text = text.replace(COLORS, '').replace(TABLE_BREAK, '');
-    CODE_IN_TEXT.lastIndex = 0;
-    for (let m = CODE_IN_TEXT.exec(text); m; m = CODE_IN_TEXT.exec(text)) {
-      const code = normalize(m[1]);
-      add(code, officialLevel(code));
+    let isNext = false; // Der KoSIT-Validator trennt die Meldungen einer Rechnung auf dem Bildschirm mit ";".
+    let next = codeInText(text, 0);
+    while (next) {
+      const { code, isSchema, end } = next;
+      next = codeInText(text, end);
+      const rest = isSchema ? text.slice(end, next ? next.start : text.length) : '';
+      const m = MESSAGE_IN_TEXT.exec(rest);
+      add(code, code, officialLevel(code), m ? m[1] || m[2] || '' : '', isNext);
+      isNext = rest.endsWith(';');
     }
   }
-  return { format, messages: Array.from(levels, ([code, level]) => message(code, level, language)) };
+  const messages = Array.from(entries.values(), (entry) => message(entry, explanation(entry.rule), language));
+  const why = messages.length === 0 && reason ? data.reasons[reason] : null;
+  return { format, messages, reason: why && message({ code: reason, rule: reason, level: why.level, places: new Set() }, why, language) };
 }
 
 /** Ein Zeichen je Byte. Ohne TextDecoder, denn der fehlt z. B. in Jest mit jsdom. */
@@ -109,8 +156,23 @@ function normalize(code) {
   return RULES.has(code) ? code : SPELLINGS.get(withoutZeros(code)) || code;
 }
 
-function officialLevel(code) {
-  return RULES.has(code) ? RULES.get(code).level : 'unknown';
+/** Erklärung einer Regel oder undefined. Für die übrigen cvc-Codes gilt die allgemeine. */
+function explanation(rule) {
+  return RULES.get(rule) || (rule.startsWith('cvc-') ? RULES.get('schema-violation') : undefined);
+}
+
+function officialLevel(rule) {
+  const info = explanation(rule);
+  return info ? info.level : 'unknown';
+}
+
+/** Nächster Code im Text ab der Position from oder null. */
+function codeInText(text, from) {
+  CODE_IN_TEXT.lastIndex = from;
+  const m = CODE_IN_TEXT.exec(text);
+  if (!m) return null;
+  const end = CODE_IN_TEXT.lastIndex;
+  return { code: m[1] ? normalize(m[1]) : m[2], isSchema: !m[1], start: end - (m[1] || m[2]).length, end };
 }
 
 /**
@@ -118,34 +180,77 @@ function officialLevel(code) {
  * nennen den amtlichen Code nur am Anfang des Textes: "[BR-02]-An Invoice …".
  */
 function codeOf({ id, text }) {
+  const schema = SCHEMA_ID.exec(id);
+  if (schema) return schema[1];
   const code = VALID_ID.test(id) ? normalize(id) : '';
   if (CODE_ONLY.test(code)) return code;
   const m = CODE_AT_START.exec(text);
   return m ? normalize(m[1]) : code;
 }
 
-function message(code, level, language) {
-  const rule = RULES.get(code);
-  const text = (!rule ? data.unknown : rule.status === 'technical' ? data.technical : rule)[language];
+/** Verletzte Regel. Manche Codes sagen nur "Aufbaufehler", die Regel steht dann im Text oder im Prüfschritt. */
+function ruleOf(code, { text, step }) {
+  if (code === 'schema-violation') {
+    const m = SCHEMA_AT_START.exec(text);
+    return m ? m[1] : code;
+  }
+  if (code === 'generic-error' && step.startsWith('val-xml')) return 'not-wellformed';
+  if (code === 'generic-error' && step.startsWith('val-xsd')) return 'schema-violation';
+  return code;
+}
+
+/** Betroffene Stelle aus einer Schema-Meldung, z. B. „cbc:ID“ (Attribut „schemeID“), oder ''. */
+function placeOf(rule, text, words) {
+  const quote = (name) => words.open + name + words.close;
+  const plain = text.replace(/[ \t\r\n]+/g, ' ');
+  const element = onlyName(ELEMENT, plain);
+  if (!element) return '';
+  const place = quote(element[2]);
+  const attribute = ABOUT_ATTRIBUTE.test(rule) ? onlyName(ATTRIBUTE, plain) : null;
+  if (attribute) return `${place} (${words.attribute} ${quote(attribute[2])})`;
+  const names = (element[3] || '').split(', ').map((x) => EXPECTED.exec(x));
+  if (names.includes(null)) return place;
+  const list = names.map((m) => quote(m[1]));
+  const last = list.pop();
+  if (list.length > 5) list.splice(5, list.length, '…');
+  return `${place} (${words.expected} ${list.length ? `${list.join(', ')} ${words.or} ` : ''}${last})`;
+}
+
+/** Erster Treffer, wenn alle Treffer denselben Namen nennen, sonst null. */
+function onlyName(pattern, text) {
+  let first = null;
+  for (const m of text.matchAll(pattern)) {
+    if (first && m[2] !== first[2]) return null;
+    first = first || m;
+  }
+  return first;
+}
+
+function message({ code, rule, level, places }, info, language) {
+  const text = (!info ? data.unknown : info.status === 'technical' ? data.technical : info)[language];
+  const words = data.places[language];
+  const list = Array.from(places);
+  const affected = list.slice(0, MAX_PLACES).join(', ') + (list.length > MAX_PLACES ? ` ${words.more}` : '');
   return {
     code,
-    status: rule ? rule.status : 'unknown',
+    status: info ? info.status : 'unknown',
     level,
     levelText: data.levels[language][level],
-    missing: text.missing,
+    missing: affected ? `${text.missing} ${words.affected} ${affected}.` : text.missing,
     fix: text.fix.slice(),
-    fields: ((rule && rule.fields) || []).map((id) => {
+    fields: ((info && info.fields) || []).map((id) => {
       const f = data.fields[id];
       return { id, name: f[language], cii: f.cii, ubl: f.ubl, ublCreditNote: f.ublCreditNote };
     }),
-    original: rule ? rule.original : null,
+    original: !info ? null : info.status === 'schema' ? rule : info.original,
   };
 }
 
 /**
  * Sucht die Meldungen in einem SVRL-Bericht und übergibt jede an found. Ebenso im
  * Bericht des KoSIT-Validators, der die SVRL-Meldungen als <message> übernimmt,
- * ab Fassung 2.0 (CVR) als <detection>.
+ * ab Fassung 2.0 (CVR) als <detection>. Passt kein Szenario zur Rechnung, ist das
+ * keine Meldung, sondern der Grund, warum es keine gibt (isReason).
  * Liest nur Tags, Attribute und Text; Kommentare, Verarbeitungsanweisungen und
  * Deklarationen (DOCTYPE, ENTITY …) werden übersprungen.
  *
@@ -168,7 +273,7 @@ function readReport(xml, found) {
   // KoSIT vor 2.0: Code -> Stufe. Der Validator stuft damit für sein Urteil um, in den Meldungen steht noch die alte Stufe.
   const customLevels = new Map();
   const isMessage = (name) => (isCvr
-    ? name === 'detection' && step === 'apply-rules'
+    ? name === 'detection'
     : name === 'failed-assert' || name === 'successful-report' || (isKosit && (name === 'message' || name === 'customLevel')));
   const finish = () => {
     if (current && current.isSetting) {
@@ -197,7 +302,10 @@ function readReport(xml, found) {
     } else if (xml.startsWith('</', lt)) {
       end = after(xml, '>', lt + 2);
       const fullName = nameAt(xml, lt + 2);
-      if (isMessage(withoutPrefix(fullName))) finish();
+      const name = withoutPrefix(fullName);
+      // CVR: Hinter der Meldung steht noch der Fehlerbericht von Java.
+      if (isMessage(name) || (isCvr && name === 'message')) finish();
+      if (!isCvr && name === 'noScenarioMatched') found({ id: 'no-scenario-matched', isReason: true });
       depth--;
       if (depth < 0 || (depth < MAX_DEPTH && names[depth] !== fullName)) damaged = true;
       if (!SPACE_ONLY.test(xml.slice(lt + 2 + fullName.length, end - 1))) damaged = true;
@@ -227,12 +335,14 @@ function readReport(xml, found) {
         if (step === 'parse-document') isCvr = true;
         if (step === 'compute-conformance') completed = true;
       }
-      if (isMessage(name) && (!isCvr || (parents === top + 2 && tag['code=']))) {
+      const code = tag['code='];
+      if (isMessage(name) && (!isCvr || (parents === top + 2 && code && (step === 'apply-rules' || code === EARLY_FINDINGS.get(step))))) {
         finish();
         const isSetting = name === 'customLevel';
         if (!isSetting) any = true;
         const [id, flag] = { message: ['code=', 'level='], customLevel: ['', 'level='], detection: ['code=', 'severity='] }[name] || ['id=', 'flag='];
-        current = { id: tag[id] || '', flag: tag[flag] || '', text: '', isSetting };
+        const isReason = isCvr && step === 'detect-scenarios';
+        current = { id: tag[id] || '', flag: tag[flag] || '', step: tag['id='] || '', text: '', isSetting, isReason };
         if (closed) finish();
       }
     } else {

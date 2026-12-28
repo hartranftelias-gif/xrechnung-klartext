@@ -209,3 +209,38 @@ for (const c of structureCases) {
     }
   });
 }
+
+test('jeder erklärte Aufbaufehler hat eigene Texte in beiden Sprachen', () => {
+  const { codes, reasons } = require('../../daten/aufbaufehler.json');
+  const own = Object.keys(codes).filter((code) => code.startsWith('cvc-'));
+  assert.ok(own.length >= 15);
+  const text = own.join('\n') + '\ncvc-neu.7';
+  const [de, en] = ['de', 'en'].map((language) => {
+    const messages = translate(text, { language }).messages;
+    assert.deepEqual(messages.map((m) => [m.code, m.status, m.level]), [...own, 'cvc-neu.7'].map((code) => [code, 'schema', 'error']));
+    const general = messages.pop(); // Codes ohne eigene Erklärung bekommen den allgemeinen Hinweis
+    assert.equal(general.missing, translate('schema-violation', { language }).messages[0].missing);
+    for (const m of messages) assert.notEqual(m.missing, general.missing, m.code);
+    return [...messages, general, ...Object.keys(reasons).map((name) => (name === 'no-code-found' ? translate('', { language }).reason
+      : translate('<r><noScenarioMatched></noScenarioMatched></r>', { language }).reason))];
+  });
+  assert.equal(de.length, en.length);
+  de.forEach((m, i) => {
+    assert.notEqual(en[i].missing, m.missing, m.code);
+    assert.equal(en[i].fix.length, m.fix.length, m.code);
+    for (const x of [m, en[i]]) for (const t of [x.missing, ...x.fix]) assert.match(t, /^\S.*[.0-9]$/s, m.code);
+    assert.doesNotMatch([en[i].missing, ...en[i].fix].join(' ').replace(/"[^"]*"/g, ''), /[äöüßÄÖÜ„“]|\b(der|die|das|und|oder|nicht|fehlt|angeben)\b/, m.code);
+  });
+});
+
+test('riesige bösartige Aufbaufehler bleiben schnell und richtig', () => {
+  for (const c of require('../../tests/aufbau-gross.json')) {
+    const input = c.parts.map(([part, count]) => part.repeat(count)).join('');
+    const start = Date.now();
+    const r = translate(input);
+    assert.ok(Date.now() - start < 5000, `${c.name}: ${Date.now() - start} ms`);
+    assert.deepEqual([r.format, r.messages.map((m) => [m.code, affected(m, 'Betroffen')])], [c.format, c.messages], c.name);
+  }
+  const many = Array.from({ length: 200000 }, (_, i) => `cvc-complex-type.4: element 'a${i}'`).join('\n');
+  assert.equal(affected(translate(many).messages[0], 'Betroffen'), '„a0“, „a1“, „a2“, „a3“, „a4“, „a5“, „a6“, „a7“, „a8“, „a9“ und weitere');
+});

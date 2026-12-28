@@ -252,5 +252,61 @@ foreach ($structureCases as $c) {
     });
 }
 
+test('jeder erklärte Aufbaufehler hat eigene Texte in beiden Sprachen', static function (): void {
+    ['codes' => $codes, 'reasons' => $reasons] = json_decode(file_get_contents(__DIR__ . '/../../daten/aufbaufehler.json'), true, 16, JSON_THROW_ON_ERROR);
+    $own = array_values(array_filter(array_keys($codes), static function (string $code): bool {
+        return strpos($code, 'cvc-') === 0;
+    }));
+    ok(count($own) >= 15, 'zu wenige Codes');
+    $all = [];
+    foreach (['de', 'en'] as $language) {
+        $messages = Translator::translate(implode("\n", $own) . "\ncvc-neu.7", $language)['messages'];
+        same(array_column($messages, 'code'), array_merge($own, ['cvc-neu.7']));
+        same(array_unique(array_column($messages, 'status')), ['schema']);
+        same(array_unique(array_column($messages, 'level')), ['error']);
+        $general = array_pop($messages); // Codes ohne eigene Erklärung bekommen den allgemeinen Hinweis
+        same($general['missing'], Translator::translate('schema-violation', $language)['messages'][0]['missing']);
+        foreach ($messages as $m) {
+            ok($m['missing'] !== $general['missing'], $m['code']);
+        }
+        $all[] = array_merge($messages, [$general], array_map(static function (string $name) use ($language): array {
+            return Translator::translate($name === 'no-code-found' ? '' : '<r><noScenarioMatched></noScenarioMatched></r>', $language)['reason'];
+        }, array_keys($reasons)));
+    }
+    [$de, $en] = $all;
+    same(count($en), count($de));
+    foreach ($de as $i => $m) {
+        ok($en[$i]['missing'] !== $m['missing'], $m['code']);
+        same(count($en[$i]['fix']), count($m['fix']), $m['code']);
+        foreach ([$m, $en[$i]] as $x) {
+            foreach (array_merge([$x['missing']], $x['fix']) as $t) {
+                ok(preg_match('/^\S.*[.0-9]$/sD', $t) === 1, "{$m['code']}: $t");
+            }
+        }
+        $english = preg_replace('/"[^"]*"/', '', implode(' ', array_merge([$en[$i]['missing']], $en[$i]['fix'])));
+        ok(preg_match('/[äöüßÄÖÜ„“]|\b(der|die|das|und|oder|nicht|fehlt|angeben)\b/u', $english) === 0, "{$m['code']}: $english");
+    }
+});
+
+test('riesige bösartige Aufbaufehler bleiben schnell und richtig', static function () use ($affected): void {
+    foreach (json_decode(file_get_contents(__DIR__ . '/../../tests/aufbau-gross.json'), true, 16, JSON_THROW_ON_ERROR) as $c) {
+        $input = '';
+        foreach ($c['parts'] as [$part, $times]) {
+            $input .= str_repeat($part, $times);
+        }
+        $start = microtime(true);
+        $r = Translator::translate($input);
+        ok(microtime(true) - $start < 5, "{$c['name']}: zu langsam");
+        same([$r['format'], array_map(static function (array $m) use ($affected): array {
+            return [$m['code'], $affected($m, 'Betroffen')];
+        }, $r['messages'])], [$c['format'], $c['messages']], $c['name']);
+    }
+    $many = '';
+    for ($i = 0; $i < 200000; $i++) {
+        $many .= "cvc-complex-type.4: element 'a$i'\n";
+    }
+    same($affected(Translator::translate($many)['messages'][0], 'Betroffen'), '„a0“, „a1“, „a2“, „a3“, „a4“, „a5“, „a6“, „a7“, „a8“, „a9“ und weitere');
+});
+
 echo "$count Tests, $failed fehlgeschlagen (PHP ", PHP_VERSION, ")\n";
 exit($failed === 0 ? 0 : 1);

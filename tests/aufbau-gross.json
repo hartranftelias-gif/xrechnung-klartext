@@ -1,0 +1,18 @@
+[
+ {"name": "nur Anfänge von Codes", "parts": [["cvc-", 1250000]], "format": "text", "messages": []},
+ {"name": "fast ein Code", "parts": [["cvc-a-", 833333]], "format": "text", "messages": []},
+ {"name": "fast ein Code mit Zahlen", "parts": [["cvc-a.1.", 625000]], "format": "text", "messages": [["cvc-a.1", null]]},
+ {"name": "derselbe Code", "parts": [["cvc-complex-type.4: ", 250000]], "format": "text", "messages": [["cvc-complex-type.4", null]]},
+ {"name": "viele offene Namen", "parts": [["cvc-complex-type.4: ", 1], ["element '", 555555]], "format": "text", "messages": [["cvc-complex-type.4", null]]},
+ {"name": "derselbe Name", "parts": [["cvc-complex-type.4: ", 1], ["element 'a' ", 416666]], "format": "text", "messages": [["cvc-complex-type.4", "„a“"]]},
+ {"name": "viele offene Namensräume", "parts": [["cvc-complex-type.4: ", 1], ["element '{\"", 454545]], "format": "text", "messages": [["cvc-complex-type.4", null]]},
+ {"name": "riesige Liste erwarteter Elemente", "parts": [["cvc-complex-type.4: element 'a'. One of '{", 1], ["b, ", 1666666], ["b}' is expected.", 1]], "format": "text", "messages": [["cvc-complex-type.4", "„a“"]]},
+ {"name": "riesige Liste ohne Ende", "parts": [["cvc-complex-type.4: element 'a'. One of '{", 1], ["b", 5000000]], "format": "text", "messages": [["cvc-complex-type.4", "„a“"]]},
+ {"name": "viele Tabellenzellen", "parts": [["cvc-complex-type.4</td>", 1], ["<td>", 1250000]], "format": "text", "messages": [["cvc-complex-type.4", null]]},
+ {"name": "Leerraum in der Tabelle", "parts": [["cvc-complex-type.4</td>", 1], [" ", 5000000]], "format": "text", "messages": [["cvc-complex-type.4", null]]},
+ {"name": "Leerraum hinter dem Code", "parts": [["cvc-complex-type.4: ", 1], [" ", 5000000], ["element 'a'", 1]], "format": "text", "messages": [["cvc-complex-type.4", "„a“"]]},
+ {"name": "dasselbe Attribut", "parts": [["cvc-complex-type.4: ", 1], ["Attribut 'b' ", 384615], ["Element 'a'", 1]], "format": "text", "messages": [["cvc-complex-type.4", "„a“ (Attribut „b“)"]]},
+ {"name": "riesige Meldung im Bericht", "parts": [["<rep:report xmlns:rep=\"http://www.xoev.de/de/validator/varl/1\" valid=\"false\"><rep:scenarioMatched><rep:validationStepResult id=\"val-xsd\" valid=\"false\"><rep:message id=\"val-xsd.1\" level=\"error\" code=\"cvc-complex-type.4\">", 1], ["x", 5000000], [" element 'a'</rep:message></rep:validationStepResult></rep:scenarioMatched></rep:report>", 1]], "format": "svrl", "messages": [["cvc-complex-type.4", "„a“"]]},
+ {"name": "riesiger Name im Bericht", "parts": [["<rep:report xmlns:rep=\"http://www.xoev.de/de/validator/varl/1\" valid=\"false\"><rep:scenarioMatched><rep:validationStepResult id=\"val-xsd\" valid=\"false\"><rep:message id=\"val-xsd.1\" level=\"error\" code=\"cvc-complex-type.4\">element '{\"urn:x\":", 1], ["N", 5000000], ["}'</rep:message></rep:validationStepResult></rep:scenarioMatched></rep:report>", 1]], "format": "svrl", "messages": [["cvc-complex-type.4", null]]},
+ {"name": "riesiger Code im Bericht", "parts": [["<rep:report xmlns:rep=\"http://www.xoev.de/de/validator/varl/1\" valid=\"false\"><rep:scenarioMatched><rep:validationStepResult id=\"val-xsd\" valid=\"false\"><rep:message id=\"val-xsd.1\" level=\"error\" code=\"cvc-", 1], ["a", 5000000], ["\"></rep:message></rep:validationStepResult></rep:scenarioMatched></rep:report>", 1]], "format": "svrl", "messages": [["", null]]}
+]
